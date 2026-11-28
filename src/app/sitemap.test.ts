@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sitemap from './sitemap'
-import robots from './robots'
+import { ROBOTS_DISALLOW, CONTENT_SIGNAL, buildRobotsTxt } from '@/lib/robotsTxt'
 import nextConfig from '../../next.config'
 import { PRIVATE_PREFIXES, PRIVATE_SUBPATH_PREFIXES } from '@/lib/privateRoutes'
 import { services } from '@/data/services'
@@ -70,9 +70,11 @@ describe('sitemap (SEO-01)', () => {
 
 describe('robots and noindex headers (D-15)', () => {
   it('robots disallows /api/ and every private prefix', () => {
-    const rules = robots().rules
-    const rule = Array.isArray(rules) ? rules[0] : rules
-    const disallow = ([] as string[]).concat(rule.disallow ?? [])
+    const txt = buildRobotsTxt()
+    const disallow = ROBOTS_DISALLOW as readonly string[]
+    for (const p of disallow) expect(txt).toContain(`Disallow: ${p}\n`)
+    expect(txt).toContain(`Content-Signal: ${CONTENT_SIGNAL}`)
+    expect(txt).toContain('Sitemap: ')
     expect(disallow).toContain('/api/')
     for (const p of PRIVATE_PREFIXES) expect(disallow).toContain(p)
     expect(disallow).toContain('/avis/')

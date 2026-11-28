@@ -35,7 +35,15 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
   },
   { key: "Content-Security-Policy-Report-Only", value: csp },
+  // Découverte pour les agents IA (RFC 8288) : résumé Markdown de l'offre et plan du site.
+  {
+    key: "Link",
+    value: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"',
+  },
 ];
+
+// `Accept: text/markdown` → version Markdown (accueil et guides), servie par /api/markdown.
+const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }];
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -44,6 +52,14 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['@react-pdf/renderer'],
   // D-15 : zones privées jamais indexées (en plus de robots.txt).
   // Sources littérales, couvertes par un test contre PRIVATE_PREFIXES.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: wantsMarkdown, destination: "/api/markdown" },
+        { source: "/guides/:slug", has: wantsMarkdown, destination: "/api/markdown/guides/:slug" },
+      ],
+    };
+  },
   async headers() {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     const privateRules = [

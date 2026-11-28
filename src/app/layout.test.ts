@@ -50,7 +50,7 @@ describe('SEO domaine canonique et langue (audit 24/11/2026)', () => {
 
   it('aucune URL du code source ne pointe vers l\'ancien domaine', () => {
     const sitemap = readFileSync(new URL('./sitemap.ts', import.meta.url), 'utf8');
-    const robots = readFileSync(new URL('./robots.ts', import.meta.url), 'utf8');
+    const robots = readFileSync(new URL('../lib/robotsTxt.ts', import.meta.url), 'utf8');
     const manifest = readFileSync(new URL('./manifest.ts', import.meta.url), 'utf8');
     for (const src of [layoutSource, sitemap, robots, manifest]) {
       expect(src).not.toContain('anatholy-bricon');
