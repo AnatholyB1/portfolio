@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import sitemap from './sitemap'
 import { ROBOTS_DISALLOW, CONTENT_SIGNAL, buildRobotsTxt } from '@/lib/robotsTxt'
 import nextConfig from '../../next.config'
@@ -7,59 +7,92 @@ import { services } from '@/data/services'
 import { guides } from '@/data/guides'
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sevalys.com'
-const urls = () => sitemap().map((e) => e.url)
+const urls = async () => (await sitemap()).map((e) => e.url)
+
+const getPublishedReviews = vi.fn()
+vi.mock('@/lib/reviews/publicReviews', () => ({
+  getPublishedReviews: (...a: unknown[]) => getPublishedReviews(...a),
+}))
+
+const expectedCount = 3 + services.length + 3 + 1 + guides.length
+
+beforeEach(() => {
+  getPublishedReviews.mockReset()
+  getPublishedReviews.mockResolvedValue([{}])
+})
 
 describe('sitemap (SEO-01)', () => {
-  it('lists every service page derived from services', () => {
+  it('lists every service page derived from services', async () => {
+    const u = await urls()
     for (const s of services) {
-      expect(urls()).toContain(`${base}/services/${s.slug}`)
+      expect(u).toContain(`${base}/services/${s.slug}`)
     }
   })
 
-  it('lists /simulateur', () => {
-    expect(urls()).toContain(`${base}/simulateur`)
+  it('lists /simulateur', async () => {
+    expect(await urls()).toContain(`${base}/simulateur`)
   })
 
-  it('keeps the original indexable URLs', () => {
+  it('keeps the original indexable URLs', async () => {
+    const u = await urls()
     for (const p of ['/', '/services', '/mentions-legales']) {
-      expect(urls()).toContain(`${base}${p}`)
+      expect(u).toContain(`${base}${p}`)
     }
   })
 
-  it('has unique urls and the expected count', () => {
-    const u = urls()
+  it('has unique urls and the expected count', async () => {
+    const u = await urls()
     expect(new Set(u).size).toBe(u.length)
-    expect(u.length).toBe(3 + services.length + 3 + 1 + guides.length)
+    expect(u.length).toBe(expectedCount)
   })
 
-  it('lists /guides and every guide', () => {
-    expect(urls()).toContain(`${base}/guides`)
-    for (const g of guides) expect(urls()).toContain(`${base}/guides/${g.slug}`)
+  it('lists /guides and every guide', async () => {
+    const u = await urls()
+    expect(u).toContain(`${base}/guides`)
+    for (const g of guides) expect(u).toContain(`${base}/guides/${g.slug}`)
   })
 
-  it('does not list the noindex /calculateur-roi field tool', () => {
-    expect(urls()).not.toContain(`${base}/calculateur-roi`)
+  it('does not list the noindex /calculateur-roi field tool', async () => {
+    expect(await urls()).not.toContain(`${base}/calculateur-roi`)
   })
 
-  it('does not list the noindex /demo pages', () => {
-    expect(urls()).not.toContain(`${base}/demo`)
-    expect(urls()).not.toContain(`${base}/demo/feuillette`)
+  it('does not list the noindex /demo pages', async () => {
+    const u = await urls()
+    expect(u).not.toContain(`${base}/demo`)
+    expect(u).not.toContain(`${base}/demo/feuillette`)
   })
 
-  it('lists /avis and /politique-des-avis', () => {
-    expect(urls()).toContain(`${base}/avis`)
-    expect(urls()).toContain(`${base}/politique-des-avis`)
+  it('lists /avis when at least one review is published', async () => {
+    const u = await urls()
+    expect(u).toContain(`${base}/avis`)
+    expect(u).toContain(`${base}/politique-des-avis`)
+    expect(getPublishedReviews).toHaveBeenCalledWith(1, 0)
   })
 
-  it('never lists a token subpath', () => {
-    for (const u of urls()) {
+  it('omits /avis when no review is published', async () => {
+    getPublishedReviews.mockResolvedValue([])
+    const u = await urls()
+    expect(u).not.toContain(`${base}/avis`)
+    expect(u).toContain(`${base}/politique-des-avis`)
+    expect(u.length).toBe(expectedCount - 1)
+  })
+
+  it('omits /avis but still serves the sitemap when reading reviews fails', async () => {
+    getPublishedReviews.mockRejectedValue(new Error('boom'))
+    const u = await urls()
+    expect(u).not.toContain(`${base}/avis`)
+    expect(u).toContain(`${base}/politique-des-avis`)
+  })
+
+  it('never lists a token subpath', async () => {
+    for (const u of await urls()) {
       const path = new URL(u).pathname
       for (const p of PRIVATE_SUBPATH_PREFIXES) expect(path.startsWith(p)).toBe(false)
     }
   })
 
-  it('excludes every private prefix (D-15)', () => {
-    for (const u of urls()) {
+  it('excludes every private prefix (D-15)', async () => {
+    for (const u of await urls()) {
       const path = new URL(u).pathname
       for (const p of PRIVATE_PREFIXES) {
         expect(path === p || path.startsWith(`${p}/`)).toBe(false)

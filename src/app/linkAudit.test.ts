@@ -1,11 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { services } from '@/data/services';
 import { guides } from '@/data/guides';
 import { translations } from '@/lib/translations';
 import sitemap from './sitemap';
+
+vi.mock('@/lib/reviews/publicReviews', () => ({
+  getPublishedReviews: () => Promise.resolve([{}]),
+}));
 
 // SEO-03 regression guard (D-09): every internal href must resolve to a real
 // route, and every hash to an id rendered on that route.
@@ -216,14 +220,14 @@ describe('internal links', () => {
     }
   });
 
-  it('llms.txt and sitemap URLs resolve to routes', () => {
+  it('llms.txt and sitemap URLs resolve to routes', async () => {
     const llms = readSafe(join(ROOT, 'public', 'llms.txt'));
     const paths: string[] = [];
     for (const line of llms.split(/\r?\n/)) {
       for (const m of line.matchAll(/https:\/\/sevalys\.com(\/[^\s)]*)?/g)) paths.push(m[1] ?? '/');
     }
     expect(paths.length).toBeGreaterThan(0);
-    for (const u of sitemap().map((e) => new URL(e.url).pathname)) paths.push(u);
+    for (const u of (await sitemap()).map((e) => new URL(e.url).pathname)) paths.push(u);
     for (const p of paths) {
       const r = resolveHref(p, '/');
       expect(r.ok, `llms/sitemap: ${p} -> ${r.reason}`).toBe(true);

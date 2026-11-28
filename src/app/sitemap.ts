@@ -1,10 +1,25 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
 import { guides } from "@/data/guides";
+import { getPublishedReviews } from "@/lib/reviews/publicReviews";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sevalys.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Revalidation ISR : /avis apparait apres la premiere publication sans redeploiement.
+export const revalidate = 300;
+
+// Meme regle que generateMetadata de /avis/page.tsx : sans avis publie la page est noindex.
+// Echec sur : en cas d'erreur de lecture, /avis est exclu et le sitemap reste servi.
+async function hasPublishedReviews(): Promise<boolean> {
+  try {
+    return (await getPublishedReviews(1, 0)).length > 0;
+  } catch {
+    return false;
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const showReviews = await hasPublishedReviews();
   const now = new Date();
   const serviceEntries: MetadataRoute.Sitemap = services.map((s) => ({
     url: `${SITE_URL}/services/${s.slug}`,
@@ -26,7 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guideEntries,
     { url: `${SITE_URL}/simulateur`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/mentions-legales`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${SITE_URL}/avis`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    ...(showReviews
+      ? ([{ url: `${SITE_URL}/avis`, lastModified: now, changeFrequency: "weekly", priority: 0.5 }] as MetadataRoute.Sitemap)
+      : []),
     { url: `${SITE_URL}/politique-des-avis`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
