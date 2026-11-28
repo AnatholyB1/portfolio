@@ -39,17 +39,19 @@ export default function HeroSection() {
             </ul>
           </div>
 
-          <div className="hero-collage" data-reveal data-reveal-delay="2">
+          {/* LCP mobile : la capture GOH est l'élément LCP, donc pas de data-reveal (opacity:0 initial) sur le collage ;
+              l'entrée animée est conservée sur les deux captures secondaires uniquement. */}
+          <div className="hero-collage">
             <span className="hero-block" aria-hidden="true" />
             <div className="hc hc-a">
-              <BrowserShot src={goh.image} alt={goh.name} host={goh.host} height={goh.imageHeight} priority sizes="(max-width: 900px) 90vw, 560px" />
+              <BrowserShot src={goh.image} alt={goh.name} host={goh.host} height={goh.imageHeight} priority fetchPriority="high" sizes="(max-width: 900px) 90vw, 560px" />
               <span className="hc-cap mono">{goh.name} · {goh.year}</span>
             </div>
-            <div className="hc hc-b">
+            <div className="hc hc-b" data-reveal data-reveal-delay="3">
               <BrowserShot src={duchet.image} alt={duchet.name} host={duchet.host} height={duchet.imageHeight} sizes="(max-width: 900px) 70vw, 360px" />
               <span className="hc-cap mono">{duchet.name} · {duchet.year}</span>
             </div>
-            <div className="hc hc-c">
+            <div className="hc hc-c" data-reveal data-reveal-delay="4">
               <BrowserShot src={gecko.image} alt={gecko.name} host={gecko.host} height={gecko.imageHeight} sizes="(max-width: 900px) 60vw, 300px" />
               <span className="hc-cap mono">{gecko.name} · {gecko.year}</span>
             </div>
