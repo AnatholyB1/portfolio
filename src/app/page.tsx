@@ -10,6 +10,7 @@ import FonctionnementSection from '@/components/sections/FonctionnementSection';
 import ZoneSection from '@/components/sections/ZoneSection';
 import WhySection from '@/components/sections/WhySection';
 import AvisExcerpt from '@/components/sections/AvisExcerpt';
+import GoogleReviews from '@/components/sections/GoogleReviews';
 import FaqSection from '@/components/sections/FaqSection';
 import ContactSection from '@/components/sections/ContactSection';
 import { translations } from '@/lib/translations';
@@ -78,6 +79,7 @@ export default function Home() {
         <ZoneSection />
         <WhySection />
         <AvisExcerpt />
+        <GoogleReviews />
         <FaqSection />
         <ContactSection />
       </main>
