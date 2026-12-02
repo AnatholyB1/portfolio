@@ -1,9 +1,8 @@
 import { ArrowRight, Star } from 'lucide-react';
+import { getGoogleRating } from '@/lib/googleRating';
 import {
   GOOGLE_CONSULTED_AT,
   GOOGLE_PROFILE_URL,
-  GOOGLE_RATING,
-  GOOGLE_RATING_COUNT,
   googleReviews,
   type GoogleReview,
 } from '@/data/googleReviews';
@@ -92,6 +91,9 @@ export function GoogleReviewsView({
   );
 }
 
-export default function GoogleReviews() {
-  return <GoogleReviewsView reviews={googleReviews} rating={GOOGLE_RATING} count={GOOGLE_RATING_COUNT} />;
+// Note et nombre d'avis : relus chaque jour sur Google (Places API) quand la clé est configurée, sinon valeurs statiques.
+// Les textes des avis restent ceux de src/data/googleReviews.ts (recopiés, relevé daté).
+export default async function GoogleReviews() {
+  const { rating, count } = await getGoogleRating();
+  return <GoogleReviewsView reviews={googleReviews} rating={rating} count={count} />;
 }

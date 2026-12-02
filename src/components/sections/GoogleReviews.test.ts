@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { googleReviews, GOOGLE_RATING_COUNT } from '@/data/googleReviews'
-import GoogleReviews, { GoogleReviewsView } from './GoogleReviews'
+import { googleReviews, GOOGLE_RATING, GOOGLE_RATING_COUNT } from '@/data/googleReviews'
+import { GoogleReviewsView } from './GoogleReviews'
 
 const pageSrc = readFileSync(new URL('../../app/page.tsx', import.meta.url), 'utf8')
-const html = renderToStaticMarkup(createElement(GoogleReviews))
+const html = renderToStaticMarkup(
+  createElement(GoogleReviewsView, { reviews: googleReviews, rating: GOOGLE_RATING, count: GOOGLE_RATING_COUNT }),
+)
 
 describe('GoogleReviews (avis Google sur l\'accueil)', () => {
   it('affiche les 5 avis, leur auteur et la note moyenne', () => {
