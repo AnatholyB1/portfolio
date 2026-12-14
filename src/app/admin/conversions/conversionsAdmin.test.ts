@@ -66,3 +66,39 @@ describe('parseRange', () => {
     expect(r.fromStr).toBe('2025-12-01');
   });
 });
+
+const page = readFileSync(new URL('./page.tsx', import.meta.url), 'utf8');
+const loading = readFileSync(new URL('./loading.tsx', import.meta.url), 'utf8');
+
+describe('conversions preview page source guards', () => {
+  it('is dynamic, noindex, guarded and read through the RLS loader', () => {
+    expect(page).toContain("export const dynamic = 'force-dynamic'");
+    expect(page).toContain('index: false');
+    expect(page.indexOf('requireAdmin()')).toBeLessThan(page.indexOf('loadConversionExport('));
+    expect(page).toContain('AdminNav current="conversions"');
+    expect(page).not.toMatch(/service_role|createSupabaseAdminClient/);
+  });
+
+  it('links both downloads and explains the rules', () => {
+    expect(page).toContain('/admin/conversions/export?');
+    expect(page).toContain('&kind=braid');
+    expect(page).toContain('GOOGLE_ADS_CONVERSION_NAMES');
+    expect(page).toContain('GOOGLE_ADS_BROWSER_CONVERSIONS');
+    expect(page).toContain('90 jours');
+    expect(page).toContain('refusé les cookies');
+    expect(page).toContain('en-têtes à confirmer avec le modèle Google');
+    expect(page).toContain('Aucune conversion sur la période.');
+  });
+
+  it('labels all seven statuses and never prints a full click id', () => {
+    for (const s of ['exportable', 'no_click_id', 'invalid_click_id', 'too_old', 'before_click', 'test_fixture', 'erased']) {
+      expect(page).toContain(`${s}:`);
+    }
+    expect(page).toContain('slice(-6)');
+    expect(page).not.toContain('click.value}');
+  });
+
+  it('loading boundary reuses the admin shell', () => {
+    expect(loading).toContain('current="conversions"');
+  });
+});
