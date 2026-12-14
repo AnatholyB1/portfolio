@@ -13,6 +13,8 @@ describe('adminNavKeyForPath', () => {
     expect(adminNavKeyForPath('/admin/projets/xyz')).toBe('projets');
     expect(adminNavKeyForPath('/admin/pilotage/couts')).toBe('pilotage');
     expect(adminNavKeyForPath('/admin/emails')).toBe('emails');
+    expect(adminNavKeyForPath('/admin/conversions')).toBe('conversions');
+    expect(adminNavKeyForPath('/admin/conversions/export')).toBe('conversions');
   });
 
   it('returns undefined for unknown or empty paths', () => {

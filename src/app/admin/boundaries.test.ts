@@ -49,9 +49,9 @@ describe('admin route boundaries and shell', () => {
     expect(nav).toContain("import './admin.css'");
   });
 
-  it('nav keeps its label, aria-current and the eight entries', () => {
+  it('nav keeps its label, aria-current and the nine entries', () => {
     expect(nav).toContain('aria-label="Administration"');
     expect(nav).toContain("aria-current={i.key === current ? 'page' : undefined}");
-    expect((nav.match(/\{ key: '/g) ?? []).length).toBe(8);
+    expect((nav.match(/\{ key: '/g) ?? []).length).toBe(9);
   });
 });

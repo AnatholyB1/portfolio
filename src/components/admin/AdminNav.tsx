@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import './admin.css';
 
-export type AdminNavItem = 'clients' | 'leads' | 'projets' | 'entonnoir' | 'liens' | 'pilotage' | 'avis' | 'emails';
+export type AdminNavItem = 'clients' | 'leads' | 'projets' | 'entonnoir' | 'liens' | 'conversions' | 'pilotage' | 'avis' | 'emails';
 
 const ITEMS: { key: AdminNavItem; href: string; label: string }[] = [
   { key: 'clients', href: '/admin', label: 'Clients' },
@@ -9,6 +9,7 @@ const ITEMS: { key: AdminNavItem; href: string; label: string }[] = [
   { key: 'projets', href: '/admin/projets', label: 'Projets' },
   { key: 'entonnoir', href: '/admin/entonnoir', label: 'Entonnoir' },
   { key: 'liens', href: '/admin/liens', label: 'Liens' },
+  { key: 'conversions', href: '/admin/conversions', label: 'Conversions' },
   { key: 'pilotage', href: '/admin/pilotage', label: 'Pilotage' },
   { key: 'avis', href: '/admin/avis', label: 'Avis' },
   { key: 'emails', href: '/admin/emails', label: 'E-mails' },
@@ -23,7 +24,7 @@ export function adminNavKeyForPath(pathname: string | null | undefined): AdminNa
 }
 
 // Navigation de l'administration (UI-SPEC A1). Composant serveur.
-// Les liens passent à la ligne (aucun défilement masqué à 360px, les 8 liens restent
+// Les liens passent à la ligne (aucun défilement masqué à 360px, les 9 liens restent
 // atteignables). L'ancre `#admin-contenu` en fin de navigation est la cible du lien
 // d'évitement posé par le layout.
 export default function AdminNav({ current }: { current?: AdminNavItem }) {
