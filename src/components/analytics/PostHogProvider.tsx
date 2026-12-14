@@ -97,6 +97,20 @@ function stripClickIdParams(qs: string): string {
   return params.toString();
 }
 
+/**
+ * Événement personnalisé (formulaire envoyé, clic Appeler). No-op sans clé PostHog ou sur route privée.
+ * Respecte l'état existant (opt-out, mode mémoire) ; les click ids sont retirés par before_send.
+ */
+export function captureEvent(name: string, props?: Record<string, unknown>) {
+  if (!KEY || typeof window === 'undefined') return;
+  if (isPrivatePath(window.location.pathname)) return;
+  withPostHog((posthog) => {
+    ensureInit(posthog);
+    if (!initialized) return;
+    posthog.capture(name, props);
+  });
+}
+
 function PageviewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
