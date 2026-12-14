@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ALLOWED_KEYS,
   CLICK_ID_KEYS,
+  isClickIdKey,
   parseAttrParams,
   parseAttrParamsWithRaw,
   parseReferrer,
@@ -11,9 +12,17 @@ import { MEDIUM_ALIASES, SOURCE_ALIASES } from './utm';
 const qs = (s: string) => new URLSearchParams(s);
 
 describe('parseAttrParams', () => {
-  it('exposes the 8 whitelisted keys and the 3 click ids', () => {
-    expect(ALLOWED_KEYS).toHaveLength(8);
-    expect([...CLICK_ID_KEYS]).toEqual(['gclid', 'fbclid', 'ttclid']);
+  it('exposes the 10 whitelisted keys and the 5 click ids', () => {
+    expect(ALLOWED_KEYS).toHaveLength(10);
+    expect([...CLICK_ID_KEYS]).toEqual(['gclid', 'fbclid', 'ttclid', 'gbraid', 'wbraid']);
+  });
+
+  it('captures gbraid and wbraid with case kept, only with consent', () => {
+    const q = qs('gbraid=0AAAAAo-Xy_Z&wbraid=CkQKAbC');
+    expect(parseAttrParams(q, { allowClickIds: true })).toEqual({ gbraid: '0AAAAAo-Xy_Z', wbraid: 'CkQKAbC' });
+    expect(parseAttrParams(q, { allowClickIds: false })).toEqual({});
+    expect(isClickIdKey('gbraid')).toBe(true);
+    expect(isClickIdKey('wbraid')).toBe(true);
   });
 
   it('lowercases utm values', () => {

@@ -197,8 +197,51 @@ describe('raw and eid fields (phase 19)', () => {
   });
 });
 
+describe('gbraid / wbraid', () => {
+  const t: Touch = { ...sample, params: { utm_source: 'google', gbraid: '0AAAAAo-Xy_Z', wbraid: 'CkQKAbC' } };
+
+  it('round-trips with consent and strips without', () => {
+    expect(decodeTouch(encodeTouch(t), { allowClickIds: true })!.params).toMatchObject({
+      gbraid: '0AAAAAo-Xy_Z',
+      wbraid: 'CkQKAbC',
+    });
+    const off = decodeTouch(encodeTouch(t), { allowClickIds: false })!;
+    expect(off.params.gbraid).toBeUndefined();
+    expect(off.params.wbraid).toBeUndefined();
+  });
+
+  it('size guard drops wbraid then gbraid before gclid', () => {
+    const big: Touch = {
+      params: {
+        utm_source: 'g',
+        gclid: 'g'.repeat(200),
+        gbraid: 'b'.repeat(200),
+        wbraid: 'w'.repeat(200),
+        fbclid: 'f'.repeat(200),
+        ttclid: 't'.repeat(200),
+        utm_campaign: 'é'.repeat(200),
+        utm_term: 'é'.repeat(200),
+        utm_content: 'é'.repeat(200),
+      },
+      landing: '/',
+      referrer: 'https://x.io/' + 'r'.repeat(150),
+      at: 1,
+    };
+    const enc = encodeTouch(big);
+    expect(new TextEncoder().encode(enc).length).toBeLessThanOrEqual(MAX_COOKIE_VALUE_BYTES);
+    const d = decodeTouch(enc, { allowClickIds: true })!;
+    if (d.params.gbraid === undefined) expect(d.params.wbraid).toBeUndefined();
+    if (d.params.gclid === undefined) expect(d.params.gbraid).toBeUndefined();
+  });
+});
+
 describe('stripClickIds', () => {
   it('removes click ids only', () => {
     expect(stripClickIds(sample).params).toEqual({ utm_source: 'google' });
+  });
+
+  it('removes gbraid and wbraid', () => {
+    const t: Touch = { ...sample, params: { utm_source: 'google', gbraid: 'a', wbraid: 'b' } };
+    expect(stripClickIds(t).params).toEqual({ utm_source: 'google' });
   });
 });

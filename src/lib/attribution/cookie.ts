@@ -73,7 +73,7 @@ export function encodeTouch(touch: Touch): string {
   current = { ...current, referrer: null };
   out = serialise(current);
   if (size(out) <= MAX_COOKIE_VALUE_BYTES) return out;
-  for (const key of ['utm_campaign', 'ttclid', 'fbclid', 'gclid', 'utm_medium'] as const) {
+  for (const key of ['utm_campaign', 'ttclid', 'fbclid', 'wbraid', 'gbraid', 'gclid', 'utm_medium'] as const) {
     delete current.params[key];
     out = serialise(current);
     if (size(out) <= MAX_COOKIE_VALUE_BYTES) return out;
