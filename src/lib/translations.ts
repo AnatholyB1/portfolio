@@ -478,7 +478,7 @@ const fr: Translations = {
           signals: [],
           sections: [
             {
-              h2: "Un site internet pour artisans à Tours",
+              h2: "Création de site internet pour artisans à Tours",
               paragraphs: [
                 "Un artisan attend trois choses de son site : être trouvé, montrer son travail, être appelé. Le reste est secondaire.",
                 "Grand Ouest Habitat, une entreprise de rénovation du bâtiment basée à Tours, en donne un bon exemple. Son site affiche le numéro de téléphone, la zone d'intervention, les métiers, des photos de chantiers avant et après, et les avis Google reçus. Voici ce qu'un artisan doit montrer sur son site.",
@@ -575,7 +575,7 @@ const fr: Translations = {
           faq: [
             { q: "Combien coûte la création d'un site internet à Tours ?", a: "Un site Sèvalys démarre à 500 €, pour l'accueil et jusqu'à 2 pages. TVA non applicable, art. 293 B du CGI. Le prix monte avec le nombre de pages, la rédaction des textes ou les photos à prévoir. Les tarifs du marché varient beaucoup d'un prestataire à l'autre : notre guide « Prix d'un site vitrine » compare les fourchettes relevées en novembre 2026, avec leurs sources." },
             { q: "Que comprend le forfait à partir de 500 € ?", a: "L'accueil et jusqu'à 2 pages, un design sur mesure, l'affichage mobile, un formulaire de contact, une carte Google Maps, les bases du référencement local et la mise en ligne. Ne sont pas compris : le nom de domaine, l'hébergement, la rédaction des textes et les photos si vous ne les fournissez pas, et la maintenance." },
-            { q: "Peut-on créer un site internet gratuitement ?", a: "Oui, avec un outil de création en ligne. Mais l'adresse n'est pas à vous, les options sont limitées et personne ne vous accompagne. Pour un projet occasionnel, cela peut suffire. Pour recevoir des appels de clients, un site professionnel sert mieux." },
+            { q: "Création de site web gratuite : est-ce une bonne idée ?", a: "Oui, avec un outil de création en ligne. Mais l'adresse n'est pas à vous, les options sont limitées et personne ne vous accompagne. Pour un projet occasionnel, cela peut suffire. Pour recevoir des appels de clients, un site professionnel sert mieux." },
             { q: "Qui crée mon site, et comment s'appelle ce métier ?", a: "Un webdesigner ou un développeur web. Chez Sèvalys, vous travaillez avec Anatholy Bricon, qui suit votre projet de l'échange initial jusqu'à la mise en ligne." },
             { q: "Mon site sera-t-il visible sur Google à Tours ?", a: "Il est préparé pour : titres clairs, pages bien nommées, liaison avec votre fiche Google. Aucune position n'est promise, car personne ne peut la maîtriser. Pour aller plus loin, une offre de référencement SEO existe : voir la page SEO et référencement." },
             { q: "Faut-il déjà avoir les textes et les photos ?", a: "Ce n'est pas obligatoire, mais cela va plus vite. Si vous les avez, vous nous les envoyez. Sinon, nous vous aidons à structurer le contenu. La rédaction des textes se fait en option, sur devis." },
@@ -1094,7 +1094,8 @@ const fr: Translations = {
           proofProjects: [0, 1, 3, 4],
           internalLinks: [
             { label: "Comprendre le SEO local à Tours", href: "/guides/seo-local", description: "Le principe, expliqué simplement." },
-            { label: "Créer votre site à Tours", href: "/services/site-vitrine", description: "Pas encore de site ? On commence par là." },
+            { label: "Création de site internet à Tours", href: "/services/site-vitrine", description: "Pas encore de site ? On commence par là." },
+            { label: "Préférer un consultant SEO à Tours, interlocuteur unique", href: "/services/consultant-seo-tours", description: "Le même suivi, avec une seule personne pour vous répondre." },
             { label: "Lancer des annonces Google en attendant", href: "/services/google-ads", description: "Des clients vite, le temps que le SEO s'installe." },
             { label: "Faire le diagnostic de votre visibilité", href: "/simulateur", description: "Quelques questions pour savoir par où commencer." },
           ],
@@ -1365,7 +1366,7 @@ const fr: Translations = {
       title_l2_it: "site internet, référencement, publicité, IA.",
       intro: "Des offres à périmètre défini, avec le prix affiché. Chacune a sa page détaillée.",
       cards: [
-        { t: "Site internet professionnel, à partir de 500 €", d: "Accueil et jusqu'à 2 pages, au forfait. Devis sous 48 h, sans engagement.", link: "Site internet professionnel à Tours" },
+        { t: "Site internet professionnel, à partir de 500 €", d: "Accueil et jusqu'à 2 pages, au forfait. Devis sous 48 h, sans engagement.", link: "Création de site internet à Tours" },
         { t: "Référencement local, à partir de 300 €/mois", d: "2 pages suivies, 1 lien par mois inclus, 3 mois minimum, +100 €/mois par page. Aucune position garantie.", link: "Référencement local" },
         { t: "Refonte de site et nouvelle image", d: "Une identité visuelle et un site refaits à neuf pour une image à jour.", link: "Refonte de site" },
         { t: "Publicité Google Ads", d: "Des annonces visibles quand vos clients vous cherchent, avec un budget que vous pilotez.", link: "Campagnes Google Ads" },
@@ -2217,7 +2218,8 @@ const en: Translations = {
           proofProjects: [0, 1, 3, 4],
           internalLinks: [
             { label: "Understand local SEO in Tours", href: "/guides/seo-local", description: "The principle, explained simply." },
-            { label: "Build your website in Tours", href: "/services/site-vitrine", description: "No site yet? Start there." },
+            { label: "Website creation in Tours", href: "/services/site-vitrine", description: "No site yet? Start there." },
+            { label: "Prefer an SEO consultant in Tours, one point of contact", href: "/services/consultant-seo-tours", description: "The same follow-up, with a single person to answer you." },
             { label: "Run Google ads in the meantime", href: "/services/google-ads", description: "Customers fast, while SEO settles in." },
             { label: "Run the visibility diagnostic", href: "/simulateur", description: "A few questions to know where to start." },
           ],
@@ -3341,6 +3343,7 @@ const th: Translations = {
           internalLinks: [
             { label: "ทำความเข้าใจ SEO ท้องถิ่นที่ตูร์", href: "/guides/seo-local", description: "หลักการ อธิบายแบบเข้าใจง่าย" },
             { label: "สร้างเว็บไซต์ของคุณที่ตูร์", href: "/services/site-vitrine", description: "ยังไม่มีเว็บไซต์? เริ่มจากตรงนี้" },
+            { label: "เลือกที่ปรึกษา SEO ที่ตูร์ ติดต่อคนเดียว", href: "/services/consultant-seo-tours", description: "การติดตามผลแบบเดียวกัน โดยมีคนเดียวคอยตอบคุณ" },
             { label: "ลงโฆษณา Google ไปก่อน", href: "/services/google-ads", description: "ได้ลูกค้าเร็ว ระหว่างที่ SEO ค่อยๆ ติด" },
             { label: "ทำแบบประเมินการมองเห็นของคุณ", href: "/simulateur", description: "ไม่กี่คำถามเพื่อรู้ว่าควรเริ่มจากจุดไหน" },
           ],

@@ -371,7 +371,7 @@ const prixSiteVitrine: Guide = {
           type: "callout",
           title: "Notre offre, sans détour",
           paragraphs: [
-            "[Notre offre de site vitrine](/services/site-vitrine) démarre à partir de 500 € (TVA non applicable, art. 293 B du CGI). Le forfait couvre l'accueil et jusqu'à 2 pages, un formulaire de contact et la mise en ligne. Le délai est de 2 à 4 semaines.",
+            "[Notre offre de création de site internet à Tours](/services/site-vitrine) démarre à partir de 500 € (TVA non applicable, art. 293 B du CGI). Le forfait couvre l'accueil et jusqu'à 2 pages, un formulaire de contact et la mise en ligne. Le délai est de 2 à 4 semaines.",
             "Le nom de domaine et l'hébergement sont à votre charge. La maintenance est en option. Dit autrement : 500 € couvre un site de 3 pages. Au-delà (5 pages et plus, blog, réservation, design sur mesure), nous chiffrons sur devis.",
             "Ce forfait ne suffit donc pas pour un site riche ou une boutique en ligne. Parmi nos réalisations : [Grand Ouest Habitat](https://grandouesthabitat.com), [Sellerie Duchet](https://sellerieduchet.com), [Gecko Cabane](https://geckocabanerestaurant.com) et [Ghjulianu Codani](https://ghjulianu-codani.com).",
           ],
@@ -465,7 +465,7 @@ const prixSiteVitrine: Guide = {
   cta: {
     title: "Voir ce que 500 € couvre",
     text: "Le détail du forfait, le périmètre et le délai sont sur la page de l'offre. Pour cadrer votre projet avant de demander des devis, le simulateur vous donne un point de départ.",
-    primary: { label: "Voir l'offre de site vitrine", href: "/services/site-vitrine" },
+    primary: { label: "Voir l'offre de création de site internet à Tours", href: "/services/site-vitrine" },
     secondary: { label: "Estimer mon budget", href: "/simulateur" },
   },
 };
@@ -626,7 +626,7 @@ const seoLocal: Guide = {
         },
         {
           type: "p",
-          text: "Pas de site pour l'instant ? [Créer un site pour être trouvé](/services/site-vitrine) est l'étape qui demande le plus de temps. C'est aussi celle qui vous donne le plus de maîtrise.",
+          text: "Pas de site pour l'instant ? La [création de site internet à Tours](/services/site-vitrine) est l'étape qui demande le plus de temps. C'est aussi celle qui vous donne le plus de maîtrise.",
         },
         {
           type: "callout",
