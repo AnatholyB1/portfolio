@@ -6,6 +6,7 @@ import ClientProviders from "@/components/ui/ClientProviders";
 import ConsentDialog from "@/components/consent/ConsentDialog";
 import SkipLink from "@/components/ui/SkipLink";
 import PostHogProvider from "@/components/analytics/PostHogProvider";
+import GoogleAdsTag from "@/components/analytics/GoogleAdsTag";
 import { buildServiceCatalogJsonLd } from "@/lib/serviceSchema";
 import { buildJsonLdScript } from "@/lib/serviceJsonLd";
 
@@ -223,6 +224,7 @@ export default function RootLayout({
             <ConsentDialog />
           </LanguageProvider>
         </PostHogProvider>
+        <GoogleAdsTag />
         <ClientProviders />
       </body>
     </html>
