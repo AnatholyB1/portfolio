@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   isValidAdsId,
   shouldLoadAdsTag,
@@ -82,3 +83,23 @@ it('GCL_COOKIE_PREFIXES', () => {
   expect(GCL_COOKIE_PREFIXES).toEqual(['_gcl_', '_gac_']);
 });
 
+describe('garde source track.ts et CSP', () => {
+  const track = readFileSync('src/lib/ads/track.ts', 'utf8');
+  const next = readFileSync('next.config.ts', 'utf8');
+  it('track.ts', () => {
+    expect(track).toContain("captureEvent('service_lead_submitted', { page })");
+    expect(track).toContain("captureEvent('call_click', { page })");
+    expect(track).toContain('process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL');
+    expect(track).toContain('process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL');
+    expect(track).toContain('process.env.NEXT_PUBLIC_GOOGLE_ADS_ID');
+    expect(track).toContain('readConsentFromCookieHeader(document.cookie)');
+    expect(track).toContain('adsConversionPayload');
+    expect(track.match(/try \{/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+  });
+  it('CSP Report-Only', () => {
+    expect(next).toContain('https://www.googletagmanager.com');
+    expect(next).toContain('https://*.googleadservices.com');
+    expect(next).toContain('https://*.doubleclick.net');
+    expect(next).toContain('https://*.google.com');
+  });
+});

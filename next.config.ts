@@ -10,13 +10,18 @@ const posthogAssetsHost = posthogHost.replace(".i.posthog.com", "-assets.i.posth
 // nonce, donc script-src garde 'unsafe-inline'. On observe les violations en prod avant de
 // passer en Content-Security-Policy (enforcing). frame-ancestors est déjà appliqué via
 // X-Frame-Options.
+// Domaines Google : servent la balise Ads, chargée uniquement après consentement (Report-Only, non bloquant).
+const googleAdsScript = "https://www.googletagmanager.com";
+const googleAdsConnect =
+  "https://www.googletagmanager.com https://*.google.com https://*.googleadservices.com https://*.doubleclick.net";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${posthogAssetsHost}`,
+  `script-src 'self' 'unsafe-inline' ${posthogAssetsHost} ${googleAdsScript}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' ${posthogHost} ${posthogAssetsHost}`,
+  `connect-src 'self' ${posthogHost} ${posthogAssetsHost} ${googleAdsConnect}`,
   "frame-src 'self' blob:",
   "worker-src 'self' blob:",
   "media-src 'self' blob: data:",
