@@ -42,6 +42,18 @@ describe('readAttribution', () => {
     expect(r.consent?.choice).toBe('accepted');
   });
 
+  it('keeps gbraid/wbraid with accepted consent and strips them otherwise', () => {
+    const c = encodeTouch(touch({ gbraid: 'AbC_1', wbraid: 'xY-2' }));
+    const on = readAttribution(`sv_attr_lt=${c}; ${consentCookie('accepted')}`);
+    expect(on.lastTouch?.params.gbraid).toBe('AbC_1');
+    expect(on.lastTouch?.params.wbraid).toBe('xY-2');
+    const off = readAttribution(`sv_attr_lt=${c}`);
+    expect(off.lastTouch?.params.gbraid).toBeUndefined();
+    expect(off.lastTouch?.params.wbraid).toBeUndefined();
+    const refused = readAttribution(`sv_attr_lt=${c}; ${consentCookie('refused')}`);
+    expect(refused.lastTouch?.params.gbraid).toBeUndefined();
+  });
+
   it('strips click ids when refused', () => {
     const h = `sv_attr_lt=${encodeTouch(touch({ gclid: 'abc' }))}; ${consentCookie('refused')}`;
     const r = readAttribution(h);

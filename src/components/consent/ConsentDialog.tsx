@@ -10,10 +10,12 @@ import { CONSENT_VERSION, CONSENT_CHANGED_EVENT } from '@/lib/consent/constants'
 import { needsPrompt, readConsentFromCookieHeader, type ConsentChoice } from '@/lib/consent/state';
 import { CONSENT_TEXT } from '@/lib/consent/text';
 import { closeConsent, openConsent, useConsentStore } from '@/lib/consent/store';
+import { CLICK_ID_KEYS } from '@/lib/attribution/params';
 import './consent.css';
 
 const INTRO_FALLBACK_MS = 2500;
-const CLICK_ID_RE = /[?&](gclid|fbclid|ttclid)=/;
+// Regex dérivée de CLICK_ID_KEYS : tout nouvel identifiant de clic suit automatiquement.
+const CLICK_ID_RE = new RegExp(`[?&](${CLICK_ID_KEYS.join('|')})=`);
 
 export default function ConsentDialog() {
   const { lang } = useLanguage();
