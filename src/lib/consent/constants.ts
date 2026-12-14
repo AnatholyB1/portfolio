@@ -1,5 +1,10 @@
 export const CONSENT_COOKIE = 'sv_consent';
-export const CONSENT_VERSION = '2026-10-v1';
+/**
+ * 2026-12-14 : passage a 2026-12-v2 car le texte du bandeau annonce desormais la mesure
+ * des annonces Google (conversion Google Ads, phase 20, decision proprietaire Q4).
+ * Tous les visiteurs doivent faire un nouveau choix.
+ */
+export const CONSENT_VERSION = '2026-12-v2';
 /** 13 months (D-03). */
 export const CONSENT_MAX_AGE_DAYS = 395;
 

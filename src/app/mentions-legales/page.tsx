@@ -135,7 +135,7 @@ export default function MentionsLegalesPage() {
           {/* 5 – Cookies */}
           <Section title="5. Cookies" id="cookies">
             <p>
-              Ce site n&apos;utilise pas de cookies à des fins publicitaires ni de revente de données.
+              Ce site ne revend aucune donnée et ne fait pas de reciblage publicitaire.
             </p>
             <p>
               Des cookies techniques strictement nécessaires au bon fonctionnement du site (comme la préférence de langue) peuvent être utilisés. Ces derniers ne nécessitent pas de consentement préalable conformément à l&apos;article 82 de la loi Informatique et Libertés.
@@ -144,7 +144,7 @@ export default function MentionsLegalesPage() {
               <span className="text-[var(--ink)] font-medium">Bandeau et choix&nbsp;:</span> à votre première visite, un bandeau vous propose d&apos;accepter ou de refuser la mesure d&apos;audience et le suivi de l&apos;origine des visites. Votre choix est enregistré (date, choix, version du texte, langue, identifiant anonyme et empreinte chiffrée de votre adresse IP) afin de pouvoir en justifier. Vous pouvez le modifier à tout moment via le lien « Gérer les cookies » en pied de page.
             </p>
             <p>
-              <span className="text-[var(--ink)] font-medium">Mesure d&apos;audience&nbsp;:</span> le site utilise PostHog (pages vues, provenance du trafic, interactions). Avant votre choix et en cas de refus, PostHog fonctionne sans cookie ni stockage local et sans collecte de votre adresse IP. Après acceptation, il utilise des cookies et un stockage local propres au site pour une durée maximale de 13 mois. Le signal « Do Not Track » de votre navigateur est respecté. Aucune publicité, aucune revente de données.
+              <span className="text-[var(--ink)] font-medium">Mesure d&apos;audience&nbsp;:</span> le site utilise PostHog (pages vues, provenance du trafic, interactions). Avant votre choix et en cas de refus, PostHog fonctionne sans cookie ni stockage local et sans collecte de votre adresse IP. Après acceptation, il utilise des cookies et un stockage local propres au site pour une durée maximale de 13 mois. Le signal « Do Not Track » de votre navigateur est respecté. Aucune revente de données.
             </p>
             <p>
               <span className="text-[var(--ink)] font-medium">Cookies déposés par Sèvalys&nbsp;:</span>
@@ -154,7 +154,13 @@ export default function MentionsLegalesPage() {
               <li>sv_attr_ft et sv_attr_lt&nbsp;: origine de votre visite (paramètres de campagne et site référent), 30 jours. Ils sont actuellement déposés dès l&apos;arrivée sur le site, avant votre choix.</li>
             </ul>
             <p>
-              Les identifiants publicitaires de clic (gclid, fbclid, ttclid) ne sont conservés qu&apos;après votre acceptation&nbsp;; un refus les supprime des cookies existants.
+              Les identifiants publicitaires de clic (gclid, gbraid, wbraid, fbclid, ttclid) ne sont conservés qu&apos;après votre acceptation&nbsp;; un refus les supprime des cookies existants.
+            </p>
+            <p>
+              <span className="text-[var(--ink)] font-medium">Mesure des annonces Google&nbsp;:</span> uniquement après votre acceptation, la balise Google Ads (gtag.js, Google Ireland Ltd / Google LLC) peut être chargée pour compter les contacts qui font suite à un clic sur nos annonces Google. Elle dépose des cookies _gcl_* (90 jours au plus). Avant votre choix ou après un refus, elle n&apos;est pas chargée. Les signaux du mode consentement de Google sont utilisés.
+            </p>
+            <p>
+              <span className="text-[var(--ink)] font-medium">Import de conversions&nbsp;:</span> lorsqu&apos;un visiteur arrivé depuis une annonce Google nous contacte, l&apos;identifiant de clic de l&apos;annonce (gclid, gbraid ou wbraid) conservé avec sa demande peut être transmis à Google, avec le type de conversion, la date et, pour un devis signé, son montant, afin de mesurer l&apos;efficacité de nos annonces&nbsp;; aucun nom, e-mail ni numéro de téléphone n&apos;est transmis.
             </p>
           </Section>
 
