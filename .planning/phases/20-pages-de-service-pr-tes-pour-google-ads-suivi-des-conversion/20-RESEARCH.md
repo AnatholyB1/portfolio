@@ -474,22 +474,28 @@ Note : `gtag` doit pousser l'objet `arguments` (pas un tableau) pour que gtag.js
 | A8 | Pas de double comptage si « Lead créé » existe en balise ET en import (action distincte, principale/secondaire) | Conversion events | Conversions gonflées, enchères faussées |
 | A9 | La page Ads attire des visiteurs qui acceptent le bandeau à un taux suffisant pour que le suivi serve | Pitfall 7 | Peu de gclid stockés ; envisager la mesure sans consentement (hors périmètre, non recommandée) |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Téléphone seul : exigé ou non ?**
    - Known : le RPC exige un e-mail ; le bouton Appeler couvre le téléphone.
    - Unclear : l'intention exacte de « téléphone ou email ».
    - Recommendation : e-mail obligatoire + téléphone facultatif ; décider avant le plan du formulaire (changement de schéma = release gate).
+   - **RESOLVED :** e-mail obligatoire, téléphone facultatif, sans migration (CONTEXT Q1, plan 20-03).
 2. **Action « Lead créé » : balise navigateur, import, ou les deux ?**
    - Known : CONTEXT demande l'export hors ligne pour « Lead créé » et « Devis signé » ET la mesure du formulaire.
    - Recommendation : balise navigateur = action secondaire « Formulaire envoyé » ; import = « Lead créé » (principale) et « Devis signé » ; trancher à la création du compte.
+   - **RESOLVED :** import pour « Lead créé » et « Devis signé », balise pour « Formulaire envoyé » et « Clic Appeler » en secondaires (CONTEXT Q2, plans 20-02, 20-04, 20-07).
 3. **Intro cinéma et modale sur les arrivées Ads.**
    - Recommendation : ne pas toucher au consentement ; envisager de sauter `CinemaIntro` quand `pathname` commence par `/services/` ; à valider par une mesure Lighthouse/PSI avant/après.
+   - **RESOLVED :** pas de CinemaIntro sur /services/*, consentement inchangé (CONTEXT Q3, plan 20-08 T2).
 4. **Textes légaux et version de consentement.**
    - Le bump de `CONSENT_VERSION` redemande le choix à tous : acceptable ? Relecture juridique du texte de `mentions-legales` (déjà signalée en phase 11).
+   - **RESOLVED :** oui, textes FR/EN/TH du bandeau, version 2026-12-v2, relecture du propriétaire avant activation (CONTEXT Q4, plans 20-05 et 20-12 T1).
 5. **Compteur d'avis Google.**
    - Repli statique à 5 avis alors que la fiche en a 11 : mise à jour de `src/data/googleReviews.ts` et vérification de `GOOGLE_PLACES_API_KEY` / `GOOGLE_PLACE_ID` en production.
+   - **RESOLVED :** le repli statique reste à 5 avis, `src/data/googleReviews.ts` volontairement inchangé (le test exige autant de textes que le compteur) ; 20-11 T1 vérifie seulement la présence des variables en production.
 6. **Conversion pour les visiteurs sans consentement.** Aucun click id, donc aucune conversion hors ligne : taux de couverture à mesurer après lancement.
+   - **RESOLVED :** limite acceptée, documentée sur la page 20-07 et dans le guide 20-11 ; mesure après lancement.
 
 ## Environment Availability
 
