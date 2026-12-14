@@ -16,6 +16,10 @@ const funnelRaw = readFileSync(new URL('20261003010000_sv_consent_funnel.sql', d
 const purgeRaw = readFileSync(new URL('20261003020000_sv_leads_backfill_purge.sql', dir), 'utf8');
 const funnel = stripComments(funnelRaw);
 const purge = stripComments(purgeRaw);
+// Phase 20 : la version courante du texte de consentement est semée par sa propre migration.
+const consentV2 = stripComments(
+  readFileSync(new URL('20261214000000_sv_consent_v2.sql', dir), 'utf8'),
+);
 
 function fnBody(sql: string, name: string): string {
   const start = sql.indexOf(`function ${name}`);
@@ -25,12 +29,17 @@ function fnBody(sql: string, name: string): string {
 }
 
 describe('leads migrations static checks (LEAD-06, LEAD-08, LEAD-09)', () => {
-  it('seeds the exact consent text of every locale (LEAD-09)', () => {
-    expect(funnel).toContain(CONSENT_VERSION);
+  it('seeds the exact current consent text of every locale (LEAD-09, phase 20)', () => {
+    // sv_consent_log a une clé étrangère vers sv_consent_versions : la version courante
+    // doit être semée mot pour mot, sinon /api/consent échoue (log_failed).
+    expect(consentV2).toContain(`'${CONSENT_VERSION}'`);
+    expect(consentV2).toContain('on conflict do nothing');
     for (const locale of ['fr', 'en', 'th'] as const) {
-      expect(funnel).toContain(`$c$${CONSENT_TEXT[locale].heading}$c$`);
-      expect(funnel).toContain(`$c$${CONSENT_TEXT[locale].body}$c$`);
+      expect(consentV2).toContain(`$c$${CONSENT_TEXT[locale].heading}$c$`);
+      expect(consentV2).toContain(`$c$${CONSENT_TEXT[locale].body}$c$`);
     }
+    // La version 2026-10-v1 reste semée par la migration d'origine (journal historique).
+    expect(funnel).toContain('2026-10-v1');
   });
 
   it('purge spares converted and signed leads and never touches accounting', () => {

@@ -83,11 +83,23 @@ describe('ConsentDialog contract (LEAD-09, D-02)', () => {
     expect(layout).not.toContain('from "next/headers"');
   });
 
-  it('no advertising tag anywhere in src (D-05)', () => {
+  it('no advertising tag anywhere in src except the consent-gated Google Ads tag (D-05, phase 20)', () => {
     const root = join(process.cwd(), 'src');
+    // Phase 20 (décision propriétaire Q4) : seule la balise Google Ads, chargée après
+    // consentement et inerte sans identifiant, est autorisée — uniquement dans ces fichiers.
+    const googleAdsAllowed = [
+      join('components', 'analytics', 'GoogleAdsTag.tsx'),
+      join('components', 'analytics', 'googleAdsTag.source.test.ts'),
+      join('lib', 'ads', 'googleAdsTag.test.ts'),
+      join('components', 'consent', 'consentContract.test.ts'),
+    ];
     for (const f of walk(root)) {
       const txt = readFileSync(f, 'utf8');
-      for (const bad of ['fbevents', 'googletagmanager', 'gtag(', 'connect.facebook.net']) {
+      const isAllowed = googleAdsAllowed.some((a) => f.endsWith(a));
+      const banned = isAllowed
+        ? ['fbevents', 'connect.facebook.net']
+        : ['fbevents', 'googletagmanager', 'gtag(', 'connect.facebook.net'];
+      for (const bad of banned) {
         expect(txt.includes(bad), `${f} contains ${bad}`).toBe(false);
       }
     }
