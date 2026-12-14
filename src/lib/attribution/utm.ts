@@ -143,7 +143,7 @@ export function composeCampaign(offre: string, cible: string, month: string): st
   return `${slugifyBlock(offre)}_${slugifyBlock(cible)}_${month.replace('-', '')}`;
 }
 
-export const BASE_LINK_PATHS = ['/', '/services', '/simulateur', '/calculateur-roi', '/demo', '/avis'] as const;
+export const BASE_LINK_PATHS = ['/', '/services', '/simulateur', '/calculateur-roi', '/demo', '/avis', '/services/consultant-seo-tours'] as const;
 
 export type LinkError =
   | 'offre_missing'

@@ -5,6 +5,7 @@ import nextConfig from '../../next.config'
 import { PRIVATE_PREFIXES, PRIVATE_SUBPATH_PREFIXES } from '@/lib/privateRoutes'
 import { services } from '@/data/services'
 import { guides } from '@/data/guides'
+import { INTENT_PAGES } from '@/data/intentPages'
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sevalys.com'
 const urls = async () => (await sitemap()).map((e) => e.url)
@@ -14,7 +15,7 @@ vi.mock('@/lib/reviews/publicReviews', () => ({
   getPublishedReviews: (...a: unknown[]) => getPublishedReviews(...a),
 }))
 
-const expectedCount = 3 + services.length + 3 + 1 + guides.length
+const expectedCount = 3 + services.length + INTENT_PAGES.length + 3 + 1 + guides.length
 
 beforeEach(() => {
   getPublishedReviews.mockReset()
@@ -27,6 +28,10 @@ describe('sitemap (SEO-01)', () => {
     for (const s of services) {
       expect(u).toContain(`${base}/services/${s.slug}`)
     }
+  })
+
+  it('lists the intent pages (consultant SEO Tours)', async () => {
+    expect(await urls()).toContain(`${base}/services/consultant-seo-tours`)
   })
 
   it('lists /simulateur', async () => {
