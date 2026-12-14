@@ -87,6 +87,21 @@
 - [x] **ADS-01**: Une convention de nommage UTM pour Meta, Google et Google Business est documentée et appliquée par la capture (LEAD-01)
 - [x] **ADS-02**: Une taxonomie d'événements et une échelle de conversions (Lead, Qualifié, RDV, Signé) sont définies, avec un `event_id` partagé pour la déduplication
 
+### Pages Ads, suivi des conversions et pages SEO par intention (ADS2) — Phase 20
+
+- [ ] **ADS2-01**: Un formulaire court est intégré sur /services/seo-referencement, /services/site-vitrine et la page « consultant SEO Tours » (nom, e-mail obligatoire, téléphone facultatif, besoin) ; il passe par `ingestLead` (canal contact), sans nouvelle table ni migration
+- [ ] **ADS2-02**: Un bouton « Appeler » fixe sur mobile (tel:+33607184133) est visible sur ces pages, sans décalage de mise en page
+- [ ] **ADS2-03**: La note Google et 2 à 3 avis Google sont affichés près du formulaire (note Places API avec repli statique), avec la mention « non vérifiés » et sans donnée structurée Review ou AggregateRating
+- [ ] **ADS2-04**: Un audit mobile (LCP, CLS) avant et après la phase est réalisé ; aucune régression introduite par la phase ; pas d'animation CinemaIntro sur /services/*
+- [ ] **ADS2-05**: gclid, gbraid et wbraid sont capturés après consentement et stockés avec chaque lead, y compris ceux du nouveau formulaire
+- [ ] **ADS2-06**: Un export CSV au format d'import hors ligne Google Ads (« Lead créé », « Devis signé ») est produit depuis `sv_conversion_events` et téléchargeable dans l'admin, sans appel à l'API Google Ads ni migration
+- [ ] **ADS2-07**: La balise Google Ads (gtag.js seule) n'est chargée qu'après consentement, en différé, avec Consent Mode v2, et reste inerte sans `NEXT_PUBLIC_GOOGLE_ADS_ID` ; ni GTM ni GA4
+- [ ] **ADS2-08**: L'envoi du formulaire et le clic « Appeler » sont mesurés (PostHog, et conversions secondaires « Formulaire envoyé » / « Clic Appeler » via la balise si consentement), sans double comptage avec l'import hors ligne
+- [ ] **ADS2-09**: Une page FR « consultant SEO Tours » distincte de la page agence existe (route statique, pas une 11e entrée de services), sans offre ni prix inventés
+- [ ] **ADS2-10**: /services/site-vitrine est renforcée pour l'intention « création site internet Tours » (pas de page distincte) : intertitre, FAQ et liens internes
+- [ ] **ADS2-11**: La nouvelle page est intégrée au sitemap, à llms.txt, au maillage interne, avec métadonnées et JSON-LD (Service, FAQ, fil d'Ariane) cohérents avec les pages de service
+- [ ] **ADS2-12**: Les mentions légales et le texte du bandeau (FR, EN, TH) décrivent la mesure publicitaire Google, `CONSENT_VERSION` est incrémentée, et la mise en production attend la relecture du propriétaire
+
 ## Future Requirements
 
 ### Acquisition avancée
@@ -180,12 +195,24 @@
 | REV-04 | Phase 18 | Pending |
 | ADS-01 | Phase 19 | Complete |
 | ADS-02 | Phase 19 | Complete |
+| ADS2-01 | Phase 20 | Pending |
+| ADS2-02 | Phase 20 | Pending |
+| ADS2-03 | Phase 20 | Pending |
+| ADS2-04 | Phase 20 | Pending |
+| ADS2-05 | Phase 20 | Pending |
+| ADS2-06 | Phase 20 | Pending |
+| ADS2-07 | Phase 20 | Pending |
+| ADS2-08 | Phase 20 | Pending |
+| ADS2-09 | Phase 20 | Pending |
+| ADS2-10 | Phase 20 | Pending |
+| ADS2-11 | Phase 20 | Pending |
+| ADS2-12 | Phase 20 | Pending |
 
 **Coverage:**
-- v2.0 requirements: 51 total
-- Mapped to phases: 51
+- v2.0 requirements: 63 total
+- Mapped to phases: 63
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-10-01*
-*Last updated: 2026-10-01 after roadmap creation (traceability filled)*
+*Last updated: 2026-12-14 (phase 20 requirements ADS2-01..12 added)*

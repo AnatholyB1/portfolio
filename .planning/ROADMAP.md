@@ -593,3 +593,48 @@ Plans:
 | 17. Admin forecast dashboard | v2.0 | 14/14 | Complete   | 2026-10-07 |
 | 18. Verified reviews | v2.0 | 17/17 | Complete   | 2026-10-08 |
 | 19. Ads preparation | v2.0 | 12/12 | Complete    | 2026-10-08 |
+
+### Phase 20: Pages de service prêtes pour Google Ads, suivi des conversions et pages SEO par intention
+
+**Goal:** Un visiteur venu d'une annonce Google Ads ou de Google sur « agence SEO Tours », « consultant SEO Tours » ou « création site internet Tours » peut nous contacter en moins d'une minute sans quitter la page, et chaque contact est rattaché à son clic pour être renvoyé à Google Ads.
+Périmètre :
+1. /services/seo-referencement et /services/site-vitrine : formulaire de contact court intégré sur la page (réutilise l'ingestion de leads et l'attribution des phases 11/19), bouton « Appeler » fixe sur mobile (tel:+33607184133), note et 2-3 avis Google près du formulaire, audit Lighthouse mobile.
+2. Conversions Google Ads : vérifier que le gclid est stocké avec chaque lead ; export ou import des conversions hors ligne (lead créé, devis signé) depuis sv_conversion_events ; balise Google Ads seule, chargée après consentement et en différé, inactive tant que l'identifiant AW-… n'est pas renseigné (pas de GTM, pas de GA4).
+3. Nouvelles pages SEO par intention, au minimum « consultant SEO Tours » distincte de « agence SEO Tours » ; mots-clés dans docs/ads-2026-12/mots-cles-pages-seo.md.
+**Requirements**: ADS2-01, ADS2-02, ADS2-03, ADS2-04, ADS2-05, ADS2-06, ADS2-07, ADS2-08, ADS2-09, ADS2-10, ADS2-11, ADS2-12
+**Depends on:** Phase 19
+**Plans:** 12 plans
+
+Plans:
+**Wave 1**
+
+- [ ] 20-01-PLAN.md — Capture gbraid/wbraid (whitelist, cookie, rechargement après Accepter, tests)
+- [ ] 20-02-PLAN.md — Module pur Google Ads (CSV d'import, heure Europe/Paris, anti-injection) + chargeur admin RLS
+- [ ] 20-03-PLAN.md — Schéma du formulaire court et route /api/contact/service (ingestLead, eventId)
+- [ ] 20-04-PLAN.md — Balise Google Ads après consentement (Consent Mode v2, inerte sans AW), suivi formulaire/appel, CSP
+- [ ] 20-05-PLAN.md — Textes du bandeau FR/EN/TH, CONSENT_VERSION 2026-12-v2, mentions légales (cookies publicitaires, import hors ligne)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 20-06-PLAN.md — Composants formulaire court, barre « Appeler », bloc avis Google, contexte de note, CSS
+- [ ] 20-07-PLAN.md — Page /admin/conversions, route d'export CSV, entrée AdminNav
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 20-08-PLAN.md — ServicePageView partagé, blocs sur seo-referencement et site-vitrine, note via layout, pas d'intro sur /services/*
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 20-09-PLAN.md — Page FR « consultant SEO Tours » (route statique), sitemap, llms.txt, destination des liens admin
+
+**Wave 5** *(blocked on Wave 4 completion)*
+
+- [ ] 20-10-PLAN.md — Renfort de /services/site-vitrine (création site internet Tours) et maillage interne
+
+**Wave 6** *(blocked on Wave 5 completion)*
+
+- [ ] 20-11-PLAN.md — Porte de release locale, mesure PSI avant, guide de suivi des conversions
+
+**Wave 7** *(blocked on Wave 6 completion)*
+
+- [ ] 20-12-PLAN.md — Relecture des textes par le propriétaire, déploiement preview puis production, vérification gclid, PSI après
