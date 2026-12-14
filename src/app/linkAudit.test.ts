@@ -97,6 +97,9 @@ const ALLOWED_TEMPLATES = [
   '`/admin/projets/${projectId}`',
   '`/admin/projets/${state.projectId}`',
   '`/admin/projets/${r.projectId}`',
+  // Admin conversions: CSV download links (route handler /admin/conversions/export, query from/to/kind).
+  '`/admin/conversions/export?${qs}`',
+  '`/admin/conversions/export?${qs}&kind=braid`',
   // Portal documents list: sign link, resolved by /espace-client/documents/[id]/signer (plan 14-16).
   '`/espace-client/documents/${d.id}/signer`',
   // Home excerpt cards: anchor to the full review on /avis (article id review-<id>).
