@@ -13,9 +13,12 @@ export const ALLOWED_KEYS = [
   'gclid',
   'fbclid',
   'ttclid',
+  'gbraid',
+  'wbraid',
 ] as const;
 
-export const CLICK_ID_KEYS = ['gclid', 'fbclid', 'ttclid'] as const;
+// Identifiants de clic, dont gbraid/wbraid (Google Ads iOS / ATT) : sensibles à la casse, jamais en minuscules.
+export const CLICK_ID_KEYS = ['gclid', 'fbclid', 'ttclid', 'gbraid', 'wbraid'] as const;
 
 export const MAX_VALUE_LENGTH = 200;
 

@@ -35,7 +35,15 @@ describe('buildPostHogConfig', () => {
 
 describe('stripClickIdsFromEvent', () => {
   it('click id key list matches the attribution module', () => {
-    expect([...CLICK_ID_KEYS]).toEqual(['gclid', 'fbclid', 'ttclid']);
+    expect([...CLICK_ID_KEYS]).toEqual(['gclid', 'fbclid', 'ttclid', 'gbraid', 'wbraid']);
+  });
+
+  it('strips gbraid and wbraid properties and URL params', () => {
+    const out = stripClickIdsFromEvent({
+      event: '$pageview',
+      properties: { gbraid: 'a', $wbraid: 'b', other: 1, $current_url: 'https://sevalys.com/?gbraid=x&wbraid=y&utm_source=g' },
+    });
+    expect(out.properties).toEqual({ other: 1, $current_url: 'https://sevalys.com/?utm_source=g' });
   });
 
   it('removes click id properties and $-prefixed variants', () => {

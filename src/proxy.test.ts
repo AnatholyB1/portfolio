@@ -195,6 +195,19 @@ describe('proxy public attribution branch', () => {
     expect(t2.params.gclid).toBe('abc');
   });
 
+  it.each(['gbraid', 'wbraid'])('%s: dropped without consent, kept with accepted consent', async (key) => {
+    const res1 = await proxy(req(`/?${key}=AbC_x-1&utm_source=g`), event);
+    const t1 = decodeTouch(ftOf(res1)!.value, { allowClickIds: true })!;
+    expect(t1.params[key as 'gbraid' | 'wbraid']).toBeUndefined();
+
+    const res2 = await proxy(
+      req(`/?${key}=AbC_x-1&utm_source=g`, { cookie: consentCookie(Date.now() - 3 * 3600_000) }),
+      event,
+    );
+    const t2 = decodeTouch(ftOf(res2)!.value, { allowClickIds: true })!;
+    expect(t2.params[key as 'gbraid' | 'wbraid']).toBe('AbC_x-1');
+  });
+
   it('ignores direct and internal navigations', async () => {
     const res = await proxy(req('/services', { referer: 'https://sevalys.com/' }), event);
     expect(setCookies(res)).toEqual([]);
