@@ -22,4 +22,14 @@ describe('consent text', () => {
     expect(CONSENT_TEXT.en.accept).toBe('Accept');
     expect(CONSENT_TEXT.en.refuse).toBe('Refuse');
   });
+  it('version bumped and bodies mention Google ads', () => {
+    expect(CONSENT_VERSION).toBe('2026-12-v2');
+    expect(CONSENT_TEXT.fr.body).toContain('annonces Google');
+    expect(CONSENT_TEXT.en.body).toContain('Google ads');
+    expect(CONSENT_TEXT.th.body).toContain('Google');
+  });
+  it('bodies keep the no-storage-without-consent promise', () => {
+    expect(CONSENT_TEXT.fr.body).toContain('Sans votre accord');
+    expect(CONSENT_TEXT.en.body).toContain('Without your consent');
+  });
 });
