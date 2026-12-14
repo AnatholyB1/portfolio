@@ -36,6 +36,7 @@ const BASE_LABELS: Record<(typeof BASE_LINK_PATHS)[number], string> = {
   '/calculateur-roi': 'Calculateur ROI',
   '/demo': 'Démo',
   '/avis': 'Avis',
+  '/services/consultant-seo-tours': 'Consultant SEO à Tours',
 };
 
 export default async function AdminLiensPage() {

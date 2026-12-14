@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
+import { INTENT_PAGES } from "@/data/intentPages";
 import { guides } from "@/data/guides";
 import { getPublishedReviews } from "@/lib/reviews/publicReviews";
 
@@ -27,6 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: 0.8,
   }));
+  const intentEntries: MetadataRoute.Sitemap = INTENT_PAGES.map((p) => ({
+    url: `${SITE_URL}/services/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
   const guideEntries: MetadataRoute.Sitemap = guides.map((g) => ({
     url: `${SITE_URL}/guides/${g.slug}`,
     lastModified: new Date(g.dateModified),
@@ -37,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...serviceEntries,
+    ...intentEntries,
     { url: `${SITE_URL}/guides`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     ...guideEntries,
     { url: `${SITE_URL}/simulateur`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
