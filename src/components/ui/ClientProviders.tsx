@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { isPrivatePath } from '@/lib/privateRoutes';
@@ -15,12 +16,20 @@ export const MethodologySectionLazy = dynamic(
 
 export default function ClientProviders() {
   const pathname = usePathname();
+  // Décision propriétaire Q3 : pas d'animation CinemaIntro sur /services/* ;
+  // logique de consentement inchangée. Un clic payant doit atteindre le
+  // formulaire sans écran d'intro ; on signale donc l'intro comme terminée
+  // pour que le dialogue de consentement s'ouvre normalement.
+  const noIntro = pathname?.startsWith('/services/') ?? false;
+  useEffect(() => {
+    if (noIntro) markIntroDone();
+  }, [noIntro]);
   // D-11 : pas d'intro cinéma ni de curseur custom sur les zones privées.
   if (isPrivatePath(pathname)) return null;
   return (
     <>
       <CustomCursor />
-      <CinemaIntro onDone={markIntroDone} />
+      {!noIntro && <CinemaIntro onDone={markIntroDone} />}
     </>
   );
 }
