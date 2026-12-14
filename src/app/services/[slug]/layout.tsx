@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { services, getServiceBySlug } from "@/data/services";
 import { translations } from "@/lib/translations";
+import { getGoogleRating } from "@/lib/googleRating";
+import { GoogleRatingProvider } from "@/components/services/GoogleRatingContext";
 import { buildPageSeo } from "@/lib/pageSeo";
 import {
   buildBreadcrumbJsonLd,
@@ -58,6 +60,9 @@ export default async function ServiceSlugLayout({ params, children }: Props) {
   if (!svc) notFound();
   const copy = translations.fr.services.pages.items[svc.index];
 
+  // Note Google lue côté serveur (clé Places jamais exposée) ; seul { rating, count } passe au client.
+  const { rating, count } = await getGoogleRating();
+
   const pageUrl = `${SITE_URL}/services/${slug}`;
   const labels = translations.fr.services.pages.extra;
   // FAQPage = exactement la FAQ visible (même source `copy.faq`).
@@ -92,7 +97,7 @@ export default async function ServiceSlugLayout({ params, children }: Props) {
           dangerouslySetInnerHTML={{ __html: buildJsonLdScript(node) }}
         />
       ))}
-      {children}
+      <GoogleRatingProvider value={{ rating, count }}>{children}</GoogleRatingProvider>
     </>
   );
 }
