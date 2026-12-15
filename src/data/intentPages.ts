@@ -10,7 +10,7 @@ export const consultantSeoTours: ServicePageContent = {
   name: 'Consultant SEO à Tours',
   tagline: 'UN INTERLOCUTEUR UNIQUE',
   h1Lead: 'Consultant SEO à Tours ·',
-  h1Benefit: 'une personne suit votre dossier, du premier appel au rapport',
+  h1Benefit: 'un seul interlocuteur',
   sub: "Vous parlez à Anatholy Bricon, du premier échange au rapport mensuel. Pas de chef de projet entre vous et le travail.",
   metaTitle: 'Consultant SEO à Tours : un seul interlocuteur',
   metaDescription:
