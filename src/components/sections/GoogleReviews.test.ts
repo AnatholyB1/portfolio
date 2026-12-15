@@ -12,7 +12,9 @@ const html = renderToStaticMarkup(
 
 describe('GoogleReviews (avis Google sur l\'accueil)', () => {
   it('affiche les 5 avis, leur auteur et la note moyenne', () => {
-    expect(googleReviews).toHaveLength(GOOGLE_RATING_COUNT)
+    expect(googleReviews).toHaveLength(5)
+    expect(GOOGLE_RATING_COUNT).toBeGreaterThanOrEqual(googleReviews.length)
+    expect(html).toContain(`${GOOGLE_RATING_COUNT}\u00a0avis`)
     for (const r of googleReviews) {
       expect(html).toContain(r.author)
       expect(html).toContain(r.text.slice(0, 30))

@@ -15,7 +15,8 @@ export type GoogleReview = {
 
 export const GOOGLE_PROFILE_URL = 'https://www.google.com/search?q=Sevalys+Saint-Avertin+avis';
 export const GOOGLE_RATING = 5.0;
-export const GOOGLE_RATING_COUNT = 5;
+/** Total affiché par Google (relevé le 2026-12-15), pas le nombre d'avis recopiés ci-dessous. Repli si l'API ne répond pas. */
+export const GOOGLE_RATING_COUNT = 11;
 export const GOOGLE_CONSULTED_AT = '2026-12-01';
 
 export const googleReviews: GoogleReview[] = [
