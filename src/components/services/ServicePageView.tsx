@@ -4,6 +4,9 @@
 // s'affichent que si leadPage est fourni (pages Google Ads).
 
 import Link from 'next/link';
+import Image from 'next/image';
+import SeoCase from '@/components/services/SeoCase';
+import { EXTRA_LINKS } from '@/data/maillage';
 import { useReveals } from '@/hooks/useReveals';
 import { caseStudyProjects } from '@/data/projects';
 import { getFeatureIcon } from '@/lib/serviceIcons';
@@ -26,6 +29,20 @@ import {
   ProofProjectsBlock,
 } from '@/components/services/ServiceLongBlocks';
 
+// Libellés des appels à l'action : formulaire d'abord, diagnostic sur les problèmes.
+const CTA = {
+  fr: { quote: 'Demander mon devis gratuit', call: 'Ou appelez-nous', diag: 'Comment résoudre ce problème ? Faire le diagnostic' },
+  en: { quote: 'Get my free quote', call: 'Or call us', diag: 'How to solve this? Take the diagnostic' },
+  th: { quote: 'ขอใบเสนอราคาฟรี', call: 'หรือโทรหาเรา', diag: 'แก้ปัญหานี้อย่างไร? ทำแบบประเมิน' },
+} as const;
+
+// « À partir de » : montants déjà publiés sur ces pages.
+const FROM_PRICE: Partial<Record<ServiceLeadPage, string>> = {
+  'site-vitrine': 'Site vitrine à partir de 500 €',
+  'seo-referencement': 'Référencement à partir de 300 € par mois',
+  'consultant-seo-tours': 'Suivi à partir de 300 € par mois',
+};
+
 export type ServicePagesLabels = Omit<(typeof translations)['fr']['services']['pages'], 'items'>;
 
 export default function ServicePageView({
@@ -36,6 +53,7 @@ export default function ServicePageView({
   caseStudyProjectIndex,
   backHref = '/services',
   leadPage,
+  slug,
 }: {
   copy: ServicePageContent;
   labels: ServicePagesLabels;
@@ -44,12 +62,16 @@ export default function ServicePageView({
   caseStudyProjectIndex: number | null;
   backHref?: string;
   leadPage?: ServiceLeadPage;
+  slug?: string;
 }) {
   useReveals();
   const ctaSecondaryHref = leadPage ? '#demande' : '/#contact';
   const proofProjects = (copy.proofProjects ?? [])
     .map((i) => caseStudyProjects[i])
     .filter((pr): pr is (typeof caseStudyProjects)[number] => pr !== undefined);
+  const cta = CTA[lang];
+  const links = [...(copy.internalLinks ?? []), ...(lang === 'fr' && slug ? EXTRA_LINKS[slug] ?? [] : [])];
+  const seoPage = leadPage === 'seo-referencement' || leadPage === 'consultant-seo-tours';
 
   return (
     <>
@@ -71,10 +93,10 @@ export default function ServicePageView({
               </div>
             </div>
             <div className="svc-ctas">
-              {/* /simulateur ships in Phase 7 — temporary 404 accepted per 06-UI-SPEC.md Copywriting Contract (Option A) */}
-              <Link href="/simulateur" className="btn btn-primary">{p.ctaPrimary}</Link>
-              <Link href={ctaSecondaryHref} className="btn btn-ghost">{p.ctaSecondary}</Link>
+              <Link href={ctaSecondaryHref} className="btn btn-primary">{cta.quote}</Link>
+              <a href="tel:+33607184133" className="btn btn-ghost">{cta.call} : 06 07 18 41 33</a>
             </div>
+            {lang === 'fr' && leadPage && <p className="svc-note">{FROM_PRICE[leadPage]}</p>}
           </div>
         </section>
 
@@ -83,6 +105,12 @@ export default function ServicePageView({
             <div className="wrap svc-lead">
               <ServiceLeadForm page={leadPage} lang={lang} />
               <ServiceGoogleProof lang={lang} />
+              {seoPage && (
+                <figure className="svc-person">
+                  <Image src="/anatholy-bricon.jpg" alt="Anatholy Bricon" width={80} height={80} />
+                  <figcaption>Anatholy Bricon, Sèvalys</figcaption>
+                </figure>
+              )}
             </div>
           </section>
         )}
@@ -101,6 +129,7 @@ export default function ServicePageView({
                 </div>
               ))}
             </div>
+            <Link href="/simulateur" className="svc-crosslink">{cta.diag}</Link>
           </div>
         </section>
 
@@ -189,9 +218,10 @@ export default function ServicePageView({
           </div>
         </section>
 
+        {lang === 'fr' && seoPage && <SeoCase />}
         <ProofProjectsBlock projects={proofProjects} labels={p.extra} />
         <AreasBlock areas={copy.areas} labels={p.extra} />
-        <RelatedGuides heading={p.extra.guidesHeading} links={copy.internalLinks} />
+        <RelatedGuides heading={p.extra.guidesHeading} links={links} />
 
         {copy.crossLink !== null && (
           <div className="wrap">
@@ -222,9 +252,8 @@ export default function ServicePageView({
             </h2>
             <p className="svc-body">{p.ctaSub}</p>
             <div className="svc-ctas">
-              {/* /simulateur ships in Phase 7 — temporary 404 accepted per 06-UI-SPEC.md Copywriting Contract (Option A) */}
-              <Link href="/simulateur" className="btn btn-primary">{p.ctaPrimary}</Link>
-              <Link href={ctaSecondaryHref} className="btn btn-ghost">{p.ctaSecondary}</Link>
+              <Link href={ctaSecondaryHref} className="btn btn-primary">{cta.quote}</Link>
+              <a href="tel:+33607184133" className="btn btn-ghost">{cta.call} : 06 07 18 41 33</a>
             </div>
           </div>
         </section>

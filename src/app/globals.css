@@ -1183,3 +1183,7 @@ footer { padding: 48px 0 32px; border-top: 1px solid var(--line); }
 .svc-callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--acid); color: #000; font-family: var(--font-body), sans-serif; font-weight: 600; font-size: 17px; text-decoration: none; }
 .svc-callbar-spacer { height: calc(56px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 900px) { .svc-callbar, .svc-callbar-spacer { display: none; } }
+
+.svc-person { display: flex; align-items: center; gap: 14px; margin: 24px 0 0; color: var(--ink-dim); }
+.svc-person img { border-radius: 50%; }
+.svc-proofs .browser-shot, .svc-proofs figure { margin-top: 12px; }

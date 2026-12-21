@@ -61,6 +61,7 @@ describe('landing composition (LANDING-01)', () => {
 // D-11/D-12 lock these exceptions; a failure here means a real regression,
 // not a too-permissive allowlist.
 const ALLOWED_HREFS = [
+  '/services/consultant-seo-tours',
   '/simulateur',
   '#contact',
   '/services',

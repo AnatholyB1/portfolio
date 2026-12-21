@@ -75,7 +75,7 @@ export const consultantSeoTours: ServicePageContent = {
       h2: 'Engagement de 3 mois minimum',
       paragraphs: [
         "Trois mois, c'est le temps de voir les premiers signes. Ensuite, le suivi se reconduit chaque mois et vous arrêtez avec un mois de préavis.",
-        "Le suivi démarre dès 300 € par mois pour 2 pages (TVA non applicable, art. 293 B du CGI).",
+        "Le suivi est à partir de 300 € par mois pour 2 pages (TVA non applicable, art. 293 B du CGI).",
       ],
     },
     {
@@ -93,6 +93,7 @@ export const consultantSeoTours: ServicePageContent = {
     { label: 'Faire le diagnostic de votre visibilité', href: '/simulateur', description: 'Quelques questions pour savoir par où commencer.' },
   ],
   crossLink: { label: 'Agence SEO à Tours', slug: 'seo-referencement' },
+  proofProjects: [0, 1, 3],
   caseQuote: null,
   signals: [
     { t: 'Aucune promesse de position', d: "On décrit le travail fait et ce qui est mesuré. La place dans Google reste hors de notre contrôle." },

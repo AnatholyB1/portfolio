@@ -19,7 +19,7 @@ describe('ServicePageView', () => {
     expect(view).toMatch(/\{leadPage && <ServiceCallBar/)
   })
 
-  it('pointe les CTA secondaires vers #demande et garde le simulateur', () => {
+  it('formulaire en bouton principal, diagnostic sur les problemes', () => {
     expect(view).toContain("const ctaSecondaryHref = leadPage ? '#demande' : '/#contact'")
     expect(view.match(/href=\{ctaSecondaryHref\}/g)).toHaveLength(2)
     expect(view).toContain('href="/simulateur"')

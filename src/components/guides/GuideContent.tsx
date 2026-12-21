@@ -219,6 +219,12 @@ export default function GuideContent({ guide }: { guide: Guide }) {
             </section>
           )}
 
+          {guide.slug === "seo-local" && (
+            <p>
+              Vous manquez de temps pour le faire vous-même ? <Link href="/services/consultant-seo-tours">Anatholy, consultant SEO basé à Tours</Link>, peut s’en charger.
+            </p>
+          )}
+
           <aside className="gd-author" aria-label="À propos de l'auteur">
             <p className="gd-author-name">{guide.authorName}</p>
             <p className="gd-author-role">{guide.authorRole}</p>
@@ -234,6 +240,10 @@ export default function GuideContent({ guide }: { guide: Guide }) {
           <div className="gd-cta-actions">
             <Link href={guide.cta.primary.href} className="btn btn-primary">{guide.cta.primary.label}</Link>
             <Link href={guide.cta.secondary.href} className="btn btn-ghost">{guide.cta.secondary.label}</Link>
+            {guide.cta.secondary.href !== "/simulateur" && guide.cta.primary.href !== "/simulateur" && (
+              <Link href="/simulateur" className="btn btn-ghost">Faire le diagnostic</Link>
+            )}
+            <Link href="/#contact" className="btn btn-ghost">Être recontacté</Link>
           </div>
         </div>
       </section>

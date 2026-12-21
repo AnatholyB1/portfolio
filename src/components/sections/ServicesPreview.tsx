@@ -8,7 +8,7 @@ import { services } from '@/data/services';
 const FEATURED_SLUGS = ['site-vitrine', 'seo-referencement', 'rebranding-site-premium', 'google-ads', 'agent-vocal-ia'];
 
 export default function ServicesPreview() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const ts = t.landing.servicesPreview;
   const featured = FEATURED_SLUGS.map((slug) => services.find((s) => s.slug === slug)).filter(
     (s): s is (typeof services)[number] => Boolean(s),
@@ -43,6 +43,9 @@ export default function ServicesPreview() {
                 )}
                 {s.slug === 'seo-referencement' && (
                   <Link className="offer-guide" href="/guides/seo-local">{ts.guide_seo}</Link>
+                )}
+                {s.slug === 'seo-referencement' && lang === 'fr' && (
+                  <Link className="offer-guide" href="/services/consultant-seo-tours">Consultant SEO à Tours : parler à une seule personne</Link>
                 )}
               </li>
             );

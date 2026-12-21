@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Project } from '@/data/projects';
+import BrowserShot from '@/components/ui/BrowserShot';
 import type {
   ServicePageContent,
   ServicePageExtraLabels,
@@ -200,7 +201,7 @@ export function ProofProjectsBlock({
             {projects.map((pr) => (
               <li key={pr.name}>
                 <h3>{pr.name} <span>{pr.year}</span></h3>
-                <p className="svc-proof-host">{pr.host}</p>
+                <BrowserShot src={pr.image} alt={`Site ${pr.name}`} host={pr.host} height={pr.imageHeight} sizes="(max-width: 900px) 100vw, 640px" />
                 {pr.href !== null ? (
                   <a className="svc-crosslink" href={pr.href}>
                     {labels.proofVisit} : {pr.name}

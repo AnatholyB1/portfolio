@@ -19,6 +19,7 @@ export default function ConsultantSeoToursPage() {
       featureIcons={getServiceBySlug('seo-referencement')!.featureIcons}
       caseStudyProjectIndex={null}
       leadPage="consultant-seo-tours"
+      slug="consultant-seo-tours"
     />
   );
 }

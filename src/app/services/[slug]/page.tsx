@@ -35,6 +35,7 @@ export default function ServiceSlugPage({
       featureIcons={svc.featureIcons}
       caseStudyProjectIndex={svc.caseStudyProjectIndex}
       leadPage={leadPage}
+      slug={slug}
     />
   );
 }

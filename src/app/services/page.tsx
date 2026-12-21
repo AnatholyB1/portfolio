@@ -12,7 +12,7 @@ import { services } from '@/data/services';
 export default function ServicesPage() {
   // Mount scroll-reveal system — sweeps all [data-reveal] elements across all child sections
   useReveals();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const p = t.services.pages;
 
   return (
@@ -48,6 +48,13 @@ export default function ServicesPage() {
                 );
               })}
             </ol>
+
+            {lang === 'fr' && (
+              <p className="svc-body">
+                Vous préférez travailler avec un <Link href="/services/consultant-seo-tours">consultant référencement indépendant</Link> ?
+                Pour comprendre avant de choisir, lisez nos <Link href="/guides">guides pour les artisans et commerçants</Link>.
+              </p>
+            )}
           </div>
         </section>
 
