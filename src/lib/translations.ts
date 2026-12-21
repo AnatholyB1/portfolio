@@ -778,8 +778,12 @@ const fr: Translations = {
             "Un outil sur mesure fait gagner un temps concret : plus de ressaisie entre le téléphone, le papier et le site, plus de double gestion entre deux outils qui s'ignorent.",
             "Le processus ne dépend plus de la mémoire d'une seule personne : il est écrit dans l'outil, accessible à toute l'équipe, et continue de fonctionner même les jours où cette personne est absente.",
           ],
-          caseQuote: "Avant, les inscriptions se faisaient sur papier, avec des fiches à ressaisir une par une. Maintenant tout se passe en ligne et on gagne un temps précieux chaque rentrée.",
-          signals: [],
+          caseQuote: null,
+          signals: [
+            { t: "Devis sous 48 h", d: "Le périmètre et le devis sont écrits avant de commencer, sans engagement de votre part." },
+            { t: "Un seul interlocuteur", d: "La personne qui cadre votre besoin est celle qui développe l’outil." },
+            { t: "Construit pour votre activité", d: "Réservation, catalogue, espace client : la fonction dont vous avez besoin, pas un modèle tordu pour entrer." },
+          ],
           faq: [
             { q: "Combien de temps prend un projet sur mesure ?", a: "Cela dépend de l'ampleur du besoin : un système de réservation ou un espace membre demande plus de temps qu'une simple page supplémentaire. Un cadrage précis et un devis arrivent sous 48h, sans engagement de votre part." },
             { q: "Est-ce que vous partez de zéro ou d'un existant ?", a: "Les deux sont possibles : on peut construire l'outil depuis zéro, ou repartir de votre site actuel pour y greffer la fonctionnalité manquante sans tout reconstruire autour, en douceur et sans interruption de service pour vos visiteurs actuels." },
@@ -814,8 +818,12 @@ const fr: Translations = {
             "L'agent vocal capture les appels que vous manquiez auparavant — le soir, le week-end, pendant le coup de feu — sans jamais faire attendre un client dans le vide.",
             "Votre équipe n'est plus interrompue par le téléphone à chaque commande ou question répétitive : chaque appel est répondu, qualifié et résumé, et vous reprenez la main uniquement quand c'est utile.",
           ],
-          caseQuote: "Pendant le coup de feu du matin, on ne décrochait plus. Maintenant l'agent répond à chaque appel et prend la commande sans qu'on ait à lâcher le pétrin.",
-          signals: [],
+          caseQuote: null,
+          signals: [
+            { t: "Chaque appel résumé", d: "Vous savez qui a appelé et pourquoi, sans réécouter de messages." },
+            { t: "Vous gardez la main", d: "Vous reprenez l’appel quand c’est utile." },
+            { t: "Un seul interlocuteur", d: "La même personne règle l’agent et répond à vos questions." },
+          ],
           faq: [
             { q: "Est-ce que mes clients savent qu'ils parlent à une IA ?", a: "Oui, explicitement : l'agent annonce dès le début de l'appel qu'il s'agit d'une intelligence artificielle. C'est une obligation légale de transparence, et ce n'est en rien caché à votre correspondant." },
             { q: "Que se passe-t-il si l'agent ne sait pas répondre ?", a: "L'agent qualifie la demande et prend un message précis si la question dépasse son scénario. Vous recevez la transcription et rappelez la personne vous-même, sans rien perdre de l'échange." },
@@ -1902,8 +1910,12 @@ const en: Translations = {
             "A custom tool saves real time: no more re-typing between the phone, paper and the site, no more juggling two tools that ignore each other.",
             "The process no longer depends on one person's memory: it lives in the tool, accessible to the whole team, and keeps working even on the days that person is away.",
           ],
-          caseQuote: "Enrolment used to mean paper forms re-entered one by one. Now everything happens online, and we save real time at the start of every term.",
-          signals: [],
+          caseQuote: null,
+          signals: [
+            { t: "Quote within 48h", d: "Scope and quote are written down before we start, with no commitment on your part." },
+            { t: "One point of contact", d: "The person who scopes your need is the one who builds the tool." },
+            { t: "Built around your business", d: "Booking, catalogue, client area: the feature you need, not a template bent to fit." },
+          ],
           faq: [
             { q: "How long does a custom project take?", a: "It depends on the scope: a booking system or a member area takes longer than a single extra page. A precise scope and quote arrive within 48h, with no commitment on your part." },
             { q: "Do you start from scratch or from what I already have?", a: "Both are possible: we can build the tool from zero, or start from your current site and add the missing feature without rebuilding everything around it, smoothly and without disrupting your current visitors." },
@@ -1938,8 +1950,12 @@ const en: Translations = {
             "The voice agent captures the calls you used to miss — evenings, weekends, the lunch rush — without ever leaving a customer hanging.",
             "Your team stops being interrupted by the phone for every order or repetitive question: every call gets answered, qualified and summarised, and you only step back in when it actually matters.",
           ],
-          caseQuote: "During the morning rush we simply couldn't pick up. Now the agent answers every call and takes the order without anyone stepping away from the ovens.",
-          signals: [],
+          caseQuote: null,
+          signals: [
+            { t: "Every call summarised", d: "You know who called and why, without replaying messages." },
+            { t: "You stay in charge", d: "You take the call over whenever it helps." },
+            { t: "One point of contact", d: "The same person sets up the agent and answers your questions." },
+          ],
           faq: [
             { q: "Do my customers know they're talking to an AI?", a: "Yes, explicitly: the agent states at the very start of the call that it's an artificial intelligence. It's a legal transparency requirement, and nothing is hidden from the caller." },
             { q: "What happens if the agent can't answer something?", a: "The agent qualifies the request and takes a precise message when the question goes beyond its scenario. You get the transcript and call the person back yourself, without losing any of the context." },
@@ -3026,8 +3042,12 @@ const th: Translations = {
             "เครื่องมือที่กำหนดเองช่วยประหยัดเวลาได้จริง ไม่ต้องกรอกข้อมูลซ้ำระหว่างโทรศัพท์ กระดาษ และเว็บไซต์ ไม่ต้องจัดการสองเครื่องมือที่ไม่เชื่อมกัน",
             "กระบวนการไม่ขึ้นอยู่กับความจำของคนคนเดียวอีกต่อไป มันถูกบันทึกไว้ในเครื่องมือ ทุกคนในทีมเข้าถึงได้ และยังทำงานต่อได้แม้วันที่คนคนนั้นไม่อยู่",
           ],
-          caseQuote: "เมื่อก่อนการลงทะเบียนต้องใช้กระดาษและกรอกข้อมูลทีละใบ ตอนนี้ทุกอย่างทำออนไลน์ได้หมด ช่วยประหยัดเวลาได้มากทุกช่วงเปิดเทอมใหม่",
-          signals: [],
+          caseQuote: null,
+          signals: [
+            { t: "เสนอราคาภายใน 48 ชม.", d: "กำหนดขอบเขตและราคาเป็นลายลักษณ์อักษรก่อนเริ่มงาน โดยไม่มีข้อผูกมัด" },
+            { t: "ผู้ติดต่อคนเดียว", d: "คนที่รับความต้องการของคุณคือคนที่พัฒนาเครื่องมือ" },
+            { t: "สร้างตามธุรกิจของคุณ", d: "ระบบจอง แคตตาล็อก หรือพื้นที่ลูกค้า ตามที่คุณต้องการจริง" },
+          ],
           faq: [
             { q: "โปรเจกต์กำหนดเองใช้เวลานานแค่ไหน?", a: "ขึ้นอยู่กับขนาดของความต้องการ ระบบจองหรือพื้นที่สมาชิกใช้เวลานานกว่าการเพิ่มหน้าเดียว การประเมินขอบเขตและใบเสนอราคาจะส่งภายใน 48 ชั่วโมง โดยไม่มีข้อผูกมัด" },
             { q: "เริ่มจากศูนย์หรือจากเว็บไซต์เดิม?", a: "ทำได้ทั้งสองแบบ เราสามารถสร้างเครื่องมือใหม่ทั้งหมด หรือเริ่มจากเว็บไซต์ปัจจุบันแล้วเพิ่มฟีเจอร์ที่ขาดไปโดยไม่ต้องสร้างใหม่ทั้งหมด อย่างราบรื่นและไม่กระทบผู้เข้าชมปัจจุบัน" },
@@ -3062,8 +3082,12 @@ const th: Translations = {
             "Agent Vocal IA รับสายที่คุณเคยพลาด ทั้งตอนเย็น วันหยุด และช่วงเร่งด่วน โดยไม่ปล่อยให้ลูกค้ารอสาย",
             "ทีมของคุณไม่ถูกขัดจังหวะด้วยโทรศัพท์ทุกครั้งที่มีคำสั่งซื้อหรือคำถามซ้ำๆ อีกต่อไป ทุกสายจะถูกรับ คัดกรอง และสรุปไว้ คุณเข้ามาดูแลเองเฉพาะเมื่อจำเป็นจริงๆ",
           ],
-          caseQuote: "ช่วงเร่งด่วนตอนเช้าเราแทบไม่มีเวลารับสายเลย ตอนนี้ agent รับทุกสายและจดคำสั่งซื้อได้โดยที่เราไม่ต้องละมือจากเตาอบ",
-          signals: [],
+          caseQuote: null,
+          signals: [
+            { t: "สรุปทุกสาย", d: "คุณรู้ว่าใครโทรมาและเรื่องอะไร โดยไม่ต้องฟังข้อความซ้ำ" },
+            { t: "คุณควบคุมได้", d: "คุณรับช่วงสายได้เมื่อจำเป็น" },
+            { t: "ผู้ติดต่อคนเดียว", d: "คนเดียวกันตั้งค่า agent และตอบคำถามของคุณ" },
+          ],
           faq: [
             { q: "ลูกค้าของฉันรู้ไหมว่ากำลังคุยกับ AI?", a: "รู้แน่นอน agent จะแจ้งตั้งแต่ต้นสายว่านี่คือปัญญาประดิษฐ์ นี่เป็นข้อกำหนดทางกฎหมายด้านความโปร่งใส และไม่มีการปิดบังผู้โทรแต่อย่างใด" },
             { q: "ถ้า agent ตอบไม่ได้จะเกิดอะไรขึ้น?", a: "Agent จะคัดกรองคำขอและจดข้อความไว้อย่างละเอียดเมื่อคำถามเกินขอบเขตสคริปต์ คุณจะได้รับบันทึกเสียงและโทรกลับหาลูกค้าเองโดยไม่เสียรายละเอียดใดๆ" },

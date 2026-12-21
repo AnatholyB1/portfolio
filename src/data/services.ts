@@ -55,13 +55,13 @@ export const services: Service[] = [
   {
     slug: 'projet-sur-mesure',
     index: 3,
-    caseStudyProjectIndex: 6, // Les Folies Temps Danse
+    caseStudyProjectIndex: null,
     featureIcons: ['Layout', 'ShoppingCart', 'CalendarCheck', 'Users2', 'Link2', 'RefreshCw', 'Headphones'],
   },
   {
     slug: 'agent-vocal-ia',
     index: 4,
-    caseStudyProjectIndex: 5, // Feuillette
+    caseStudyProjectIndex: null,
     featureIcons: ['PhoneCall', 'Mic', 'Database', 'Workflow', 'FileText', 'Bot', 'Headphones'],
   },
   {

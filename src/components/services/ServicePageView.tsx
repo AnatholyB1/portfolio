@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import SeoCase from '@/components/services/SeoCase';
 import { EXTRA_LINKS } from '@/data/maillage';
+import { PAGE_REVIEWS } from '@/data/googleReviews';
 import { useReveals } from '@/hooks/useReveals';
 import { caseStudyProjects } from '@/data/projects';
 import { getFeatureIcon } from '@/lib/serviceIcons';
@@ -71,6 +72,7 @@ export default function ServicePageView({
     .filter((pr): pr is (typeof caseStudyProjects)[number] => pr !== undefined);
   const cta = CTA[lang];
   const links = [...(copy.internalLinks ?? []), ...(lang === 'fr' && slug ? EXTRA_LINKS[slug] ?? [] : [])];
+  const review = slug ? PAGE_REVIEWS[slug] : undefined;
   const seoPage = leadPage === 'seo-referencement' || leadPage === 'consultant-seo-tours';
 
   return (
@@ -107,7 +109,7 @@ export default function ServicePageView({
               <ServiceGoogleProof lang={lang} />
               {seoPage && (
                 <figure className="svc-person">
-                  <Image src="/anatholy-bricon.jpg" alt="Anatholy Bricon" width={80} height={80} />
+                  <Image src="/anatholy-bricon-400.jpg" alt="Anatholy Bricon" width={96} height={96} />
                   <figcaption>Anatholy Bricon, Sèvalys</figcaption>
                 </figure>
               )}
@@ -207,6 +209,12 @@ export default function ServicePageView({
               })()
             ) : (
               <div className="reassure-grid">
+                {review && (
+                  <figure className="svc-proof-card">
+                    <blockquote>{review.text}</blockquote>
+                    <figcaption>{review.author} · Google</figcaption>
+                  </figure>
+                )}
                 {copy.signals.map((s, i) => (
                   <div className="reassure" data-reveal key={i}>
                     <h4>{s.t}</h4>

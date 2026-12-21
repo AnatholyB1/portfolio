@@ -56,3 +56,15 @@ export const googleReviews: GoogleReview[] = [
     visited: 'novembre 2026',
   },
 ];
+
+/** Un avis Google mis en avant sur des pages sans étude de cas, recopié tel qu'écrit. */
+export const PAGE_REVIEWS: Record<string, { author: string; text: string }> = {
+  'projet-sur-mesure': {
+    author: 'Alexandre Puicercus',
+    text: "Anatholy m'a accompagné dans mon projet, après avoir eu deux prestataires sans succès, il a enfin résolu et répondu à ma demande, je le recommande fortement",
+  },
+  'agent-vocal-ia': {
+    author: 'Tib’s',
+    text: 'Super accompagnement de la part d’Anatholy ! Je recommande vivement',
+  },
+};
