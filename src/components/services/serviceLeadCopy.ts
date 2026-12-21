@@ -45,7 +45,7 @@ export const SERVICE_LEAD_COPY: Record<Lang, ServiceLeadCopy> = {
     simulator: 'Ou estimez votre projet avec le simulateur',
     call: 'Appeler',
     callNumber: '06 07 18 41 33',
-    proofHeading: 'Ils nous ont fait confiance',
+    proofHeading: 'Les avis Google de nos clients',
     proofNotice: 'Avis publiés sur Google, non vérifiés par Sèvalys. Relevé du',
     proofProfile: 'Voir la fiche Google',
     ratingLabel: 'note moyenne sur Google',

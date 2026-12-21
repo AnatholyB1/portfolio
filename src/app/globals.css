@@ -780,7 +780,9 @@ footer { padding: 48px 0 32px; border-top: 1px solid var(--line); }
 .svc-table thead th { font-family: var(--font-mono), monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 400; color: var(--ink-faint); }
 .svc-table tbody th { font-weight: 400; color: var(--ink); }
 .svc-table td { white-space: nowrap; }
-.svc-note { margin: 32px 0 0; font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.06em; color: var(--ink-faint); }
+.svc-note { margin: 32px 0 0; font-size: 15px; color: var(--ink-dim); }
+/* Une page avec barre « Appeler » ne montre pas en plus le bouton fixe du diagnostic. */
+body:has(.svc-callbar) .mcta { display: none; }
 
 .svc-areas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .svc-areas li { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--ink-dim); }
@@ -1183,14 +1185,21 @@ footer { padding: 48px 0 32px; border-top: 1px solid var(--line); }
 
 /* ── Landing Ads : formulaire court, preuve Google, barre « Appeler ».
    Aucun fondu ni décalage : contenu visible dès le premier rendu (LCP, CLS). */
-.svc-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; padding: 72px 0; }
-@media (max-width: 899px) { .svc-lead { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 48px 0; } }
+.svc-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 72px; }
+@media (max-width: 899px) { .svc-lead { grid-template-columns: minmax(0, 1fr); gap: 56px; padding-block: 48px; } }
 .svc-lead-form { min-width: 0; position: relative; }
 .svc-lead-title, .svc-proof-title { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); margin: 0 0 12px; }
 .svc-lead-form .svc-body { margin-bottom: 24px; }
 .svc-lead-form .field input, .svc-lead-form .field textarea { min-height: 44px; }
 .svc-lead-form .field textarea { min-height: 96px; }
 .svc-lead-form .submit { min-height: 44px; }
+.svc-lead-form .form { border: 0; border-radius: 0; padding: 0; background: none; gap: 18px; }
+.svc-lead-form .field { padding: 0; border: 0; gap: 8px; }
+.svc-lead-form .field label { font-family: var(--font-body), sans-serif; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.svc-lead-form .field input, .svc-lead-form .field textarea { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg-2); }
+.svc-lead-form .field input:focus-visible, .svc-lead-form .field textarea:focus-visible { border-color: var(--acid); outline: 2px solid var(--acid); outline-offset: 1px; }
+.svc-lead-form .form-foot { flex-direction: column-reverse; align-items: stretch; gap: 8px; padding: 0; margin: 0; }
+.svc-lead-form .submit { width: 100%; min-height: 52px; font-size: 16px; font-weight: 600; }
 .svc-lead-msg { font-size: 14px; line-height: 1.4; color: var(--ink-dim); min-height: 1.4em; }
 .svc-lead-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-faint); }
 .svc-lead-note a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -1199,8 +1208,10 @@ footer { padding: 48px 0 32px; border-top: 1px solid var(--line); }
 .svc-proof-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 20px; color: var(--ink-dim); font-size: 15px; }
 .svc-proof-num { font-family: var(--font-display), serif; font-weight: 500; font-size: 44px; line-height: 1; color: var(--ink); }
 .svc-proof-stars { display: inline-flex; gap: 2px; }
-.svc-proof-list { display: grid; gap: 14px; }
-.svc-proof-card { margin: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); display: flex; flex-direction: column; gap: 10px; }
+.svc-proof-list { display: grid; gap: 24px; }
+.svc-proof-list .svc-proof-stars { display: none; }
+.svc-proof-list .svc-proof-card:first-child blockquote { font-family: var(--font-display), serif; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; }
+.svc-proof-card { margin: 0; padding: 22px 0 0; border-top: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 10px; }
 .svc-proof-card blockquote { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
 .svc-proof-card figcaption { font-size: 13px; color: var(--ink-dim); }
 .svc-proof-note { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-dim); }

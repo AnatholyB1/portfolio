@@ -11,6 +11,13 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'rateLimited';
 
 // Formulaire court affiché directement sur la page (pas de redirection).
 // Aucun identifiant publicitaire dans le corps : le serveur lit les cookies httpOnly.
+// Intertitres français propres à chaque page : ils reprennent la recherche visée.
+const HEADINGS_FR: Record<ServiceLeadPage, string> = {
+  'site-vitrine': 'Demandez le devis de votre site internet',
+  'seo-referencement': 'Parlons de votre référencement naturel',
+  'consultant-seo-tours': 'Écrivez à votre consultant SEO',
+};
+
 export default function ServiceLeadForm({ page, lang }: { page: ServiceLeadPage; lang: Lang }) {
   const c = SERVICE_LEAD_COPY[lang];
   const [data, setData] = useState({ name: '', email: '', telephone: '', need: '', website: '' });
@@ -55,7 +62,7 @@ export default function ServiceLeadForm({ page, lang }: { page: ServiceLeadPage;
 
   return (
     <section className="svc-lead-form" id="demande" aria-labelledby="demande-title">
-      <h2 id="demande-title" className="svc-lead-title">{c.heading}</h2>
+      <h2 id="demande-title" className="svc-lead-title">{lang === 'fr' ? HEADINGS_FR[page] : c.heading}</h2>
       <p className="svc-body">{c.sub}</p>
       <form className="form" onSubmit={handleSubmit}>
         <div className="field">
