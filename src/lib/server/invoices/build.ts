@@ -14,7 +14,7 @@ import {
   isSellerConfigured,
   latePenaltyText,
   RECOVERY_INDEMNITY_TEXT,
-  SELLER_V1,
+  SELLER,
   VAT_FRANCHISE_MENTION,
 } from '@/lib/documents/seller';
 import { OFFER_LABELS } from '@/lib/projects/offers';
@@ -106,7 +106,7 @@ type Common = {
 };
 
 function assemble(ctx: InvoiceContext, c: Common): IssueInput {
-  const seller = structuredClone(SELLER_V1);
+  const seller = structuredClone(SELLER);
   const buyer = ctx.buyer;
   const issuedOn = parisDateOf(c.now);
   const dueDate = c.dueDate ?? addDaysIso(issuedOn, seller.paymentTermsDays);

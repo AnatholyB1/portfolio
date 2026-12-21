@@ -137,6 +137,8 @@ export default function RootLayout({
     sameAs: ["https://www.instagram.com/sevalys.ai"],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "6 rue d'Entraigues",
+      postalCode: "37000",
       addressLocality: "Tours",
       addressRegion: "Indre-et-Loire",
       addressCountry: "FR",
@@ -168,6 +170,8 @@ export default function RootLayout({
     ],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "6 rue d'Entraigues",
+      postalCode: "37000",
       addressLocality: "Tours",
       addressRegion: "Indre-et-Loire",
       addressCountry: "FR",

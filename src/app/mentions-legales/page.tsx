@@ -46,7 +46,7 @@ export default function MentionsLegalesPage() {
           <Section title="1. Éditeur du site">
             <p><span className="text-[var(--ink)] font-medium">Nom&nbsp;:</span> Sèvalys</p>
             <p><span className="text-[var(--ink)] font-medium">Qualité&nbsp;:</span> Agence digitale — marque exploitée par Anatholy Bricon</p>
-            <p><span className="text-[var(--ink)] font-medium">Adresse&nbsp;:</span> Tours (37), France</p>
+            <p><span className="text-[var(--ink)] font-medium">Adresse&nbsp;:</span> 6 rue d&apos;Entraigues, 37000 Tours, France</p>
             <p>
               <span className="text-[var(--ink)] font-medium">Contact&nbsp;:</span>{' '}
               <a

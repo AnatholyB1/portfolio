@@ -6,7 +6,7 @@ import { AlertTriangle, Plus } from 'lucide-react';
 import { PROJECT_COPY } from '@/lib/projects/copy';
 import { NOT_SET, formatDateFr } from '@/lib/admin/format';
 import { formatSignedEuros } from '@/lib/documents/money';
-import { SELLER_V1 } from '@/lib/documents/seller';
+import { SELLER } from '@/lib/documents/seller';
 import CreditNoteForm from './CreditNoteForm';
 import InvoiceList from './InvoiceList';
 import PendingPayments from './PendingPayments';
@@ -153,7 +153,7 @@ export default function BillingPanel({ projectId, view, actions }: BillingPanelP
         <PeriodInvoiceForm
           key={open.nonce}
           projectId={projectId}
-          paymentTermsDays={SELLER_V1.paymentTermsDays}
+          paymentTermsDays={SELLER.paymentTermsDays}
           preview={actions.previewPeriod}
           issue={actions.issuePeriod}
           onDone={() => {

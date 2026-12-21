@@ -21,8 +21,7 @@ describe('mentions legales, section cookies', () => {
       expect(src, s).toContain(s);
     }
   });
-  it('contains no street address (domiciliation rule)', () => {
-    expect(/\b\d{1,3},? (rue|avenue|boulevard|bd|chemin|allée)\b/i.test(src)).toBe(false);
-    expect(src).not.toContain('Entraigues');
+  it('shows the registered office address', () => {
+    expect(src).toContain('6 rue d&apos;Entraigues, 37000 Tours');
   });
 });

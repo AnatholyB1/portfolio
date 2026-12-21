@@ -13,7 +13,7 @@ export type GoogleRating = { rating: number; count: number; live: boolean };
 
 const FALLBACK: GoogleRating = { rating: GOOGLE_RATING, count: GOOGLE_RATING_COUNT, live: false };
 const DAY = 86_400;
-const SEARCH_QUERY = 'Sevalys 71 Rue de Grand Cour 37550 Saint-Avertin';
+const SEARCH_QUERY = 'Sevalys 6 Rue d\'Entraigues 37000 Tours';
 
 type PlaceLike = { rating?: unknown; userRatingCount?: unknown; formattedAddress?: unknown };
 
@@ -56,7 +56,7 @@ export async function getGoogleRating(
     const data = (await res.json()) as { places?: PlaceLike[] };
     // Garde-fou : on ne retient qu'un résultat dont l'adresse est bien celle de la fiche (homonymes à Tours).
     const match = data.places?.find(
-      (p) => typeof p.formattedAddress === 'string' && /Grand Cour/i.test(p.formattedAddress),
+      (p) => typeof p.formattedAddress === 'string' && /Entraigues/i.test(p.formattedAddress),
     );
     return parse(match) ?? FALLBACK;
   } catch {

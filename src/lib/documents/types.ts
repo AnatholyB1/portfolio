@@ -54,7 +54,7 @@ export const STATUS_LABELS: Record<DocumentStatus, string> = {
 export type PostalAddress = { line: string; postalCode: string; city: string };
 
 export type SellerIdentity = {
-  version: 'v1';
+  version: 'v1' | 'v2';
   configured: boolean;
   tradeName: string;
   legalName: string;

@@ -5,7 +5,7 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { parisDateOf } from '@/lib/documents/dates';
 import type { DocumentInput } from '@/lib/documents/schemas';
-import { SELLER_V1 } from '@/lib/documents/seller';
+import { SELLER } from '@/lib/documents/seller';
 import { buildSnapshot } from '@/lib/documents/snapshot';
 import { checkIssuable, checkPreviewable, DOC_PREREQUISITE, type IssueCheckCode } from '@/lib/documents/steps';
 import type { DocumentSnapshot, QuoteSnapshot, SpecSnapshot } from '@/lib/documents/types';
@@ -60,7 +60,7 @@ export async function prepareDocument(
       project: bundle.project,
       client: bundle.client,
       onboarding: bundle.onboarding,
-      seller: SELLER_V1,
+      seller: SELLER,
       issuedOn: parisDateOf(now),
       revision: check.revision,
     },

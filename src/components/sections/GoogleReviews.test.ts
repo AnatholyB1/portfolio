@@ -24,7 +24,7 @@ describe('GoogleReviews (avis Google sur l\'accueil)', () => {
 
   it('dit que ce sont des avis Google non vérifiés et renvoie vers la fiche Google', () => {
     expect(html).toContain('non vérifiés par Sèvalys')
-    expect(html).toContain('https://www.google.com/search?q=Sevalys+Saint-Avertin+avis')
+    expect(html).toContain('https://www.google.com/search?q=Sevalys+Tours+avis')
     expect(html).toContain('rel="noopener noreferrer"')
   })
 

@@ -34,6 +34,16 @@ export const SELLER_V1: SellerIdentity = {
   latePenaltyRate: "trois fois le taux d'intérêt légal",
 };
 
+/** Siège domicilié à Tours (2026-12). SIRET à remplacer quand le Greffe aura enregistré le transfert. */
+export const SELLER_V2: SellerIdentity = {
+  ...SELLER_V1,
+  version: 'v2',
+  address: { line: '6 rue d\'Entraigues', postalCode: '37000', city: 'Tours' },
+};
+
+/** Identité des nouveaux documents. Les précédentes restent figées dans leurs snapshots. */
+export const SELLER = SELLER_V2;
+
 function luhnValid(digits: string): boolean {
   let sum = 0;
   for (let i = 0; i < digits.length; i++) {
@@ -88,6 +98,6 @@ export function sellerProblems(s: SellerIdentity): string[] {
   return problems;
 }
 
-export function isSellerConfigured(s: SellerIdentity = SELLER_V1): boolean {
+export function isSellerConfigured(s: SellerIdentity = SELLER): boolean {
   return s.configured && sellerProblems(s).length === 0;
 }

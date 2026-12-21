@@ -26,7 +26,7 @@ describe('getGoogleRating', () => {
     const f = ok({
       places: [
         { rating: 3.9, userRatingCount: 680, formattedAddress: '25 Rue Albert Einstein, 37000 Tours' },
-        { rating: 5, userRatingCount: 5, formattedAddress: '71 Rue de Grand Cour, 37550 Saint-Avertin' },
+        { rating: 5, userRatingCount: 5, formattedAddress: "6 Rue d'Entraigues, 37000 Tours" },
       ],
     })
     expect(await getGoogleRating({ key: 'k' }, f as never)).toEqual({ rating: 5, count: 5, live: true })

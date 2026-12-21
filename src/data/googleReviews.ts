@@ -1,4 +1,4 @@
-// Avis publiés sur la fiche Google de Sèvalys (Saint-Avertin), recopiés tels qu'écrits.
+// Avis publiés sur la fiche Google de Sèvalys (Tours), recopiés tels qu'écrits.
 // Source : Google, relevé le 2026-12-01. Ces avis ne sont PAS vérifiés par Sèvalys : ils sont affichés
 // à part des « avis vérifiés » du site (/avis). Pas de balisage Review/AggregateRating (Google refuse les avis
 // auto-publiés sur sa propre entreprise comme données structurées).
@@ -13,7 +13,7 @@ export type GoogleReview = {
   visited: string;
 };
 
-export const GOOGLE_PROFILE_URL = 'https://www.google.com/search?q=Sevalys+Saint-Avertin+avis';
+export const GOOGLE_PROFILE_URL = 'https://www.google.com/search?q=Sevalys+Tours+avis';
 export const GOOGLE_RATING = 5.0;
 /** Total affiché par Google (relevé le 2026-12-15), pas le nombre d'avis recopiés ci-dessous. Repli si l'API ne répond pas. */
 export const GOOGLE_RATING_COUNT = 11;

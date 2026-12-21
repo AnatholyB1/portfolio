@@ -3,7 +3,7 @@
 // dédié (reporté). Un e-mail marketing ne peut pas être construit sans pied de page de
 // désinscription ni en-têtes RFC 8058.
 import 'server-only';
-import { SELLER_V1 } from '@/lib/documents/seller';
+import { SELLER } from '@/lib/documents/seller';
 import { buildFromHeader } from './fromHeader';
 import { INVITE_EMAIL_REPLY_TO, escapeHtml } from './inviteEmail';
 import { emailLayout, type BuiltBody } from './layout';
@@ -35,7 +35,7 @@ export function buildMarketingEmail(
   if (!isHttps(links.pageUrl) || !isHttps(links.oneClickUrl)) {
     throw new Error('missing_unsubscribe');
   }
-  const identity = `${SELLER_V1.tradeName}, ${SELLER_V1.legalName}, ${SELLER_V1.address.line}, ${SELLER_V1.address.postalCode} ${SELLER_V1.address.city}`;
+  const identity = `${SELLER.tradeName}, ${SELLER.legalName}, ${SELLER.address.line}, ${SELLER.address.postalCode} ${SELLER.address.city}`;
   const reason = 'Vous recevez cet e-mail car vous êtes client de Sèvalys.';
   const footer = {
     html: `${escapeHtml(identity)}<br>${escapeHtml(reason)} <a href="${escapeHtml(links.pageUrl)}" style="color:inherit;text-decoration:underline;">Se désinscrire</a>`,

@@ -27,7 +27,7 @@ const buildSnapshot = vi.fn();
 vi.mock('@/lib/documents/snapshot', () => ({ buildSnapshot: (...a: unknown[]) => buildSnapshot(...a) }));
 
 const { prepareDocument } = await import('./prepare');
-const { SELLER_V1 } = await import('@/lib/documents/seller');
+const { SELLER } = await import('@/lib/documents/seller');
 
 const PID = '11111111-1111-4111-8111-111111111111';
 const rls: any = { tag: 'rls' };
@@ -126,7 +126,7 @@ describe('prepareDocument', () => {
       project: bundle.project,
       client: bundle.client,
       onboarding: bundle.onboarding,
-      seller: SELLER_V1,
+      seller: SELLER,
       issuedOn: '2026-03-10',
       revision: 3,
     });

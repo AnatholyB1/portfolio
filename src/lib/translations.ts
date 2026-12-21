@@ -1292,7 +1292,7 @@ const fr: Translations = {
       consentLabel: "J'accepte que Sèvalys utilise mes réponses pour me recontacter dans le cadre de ce diagnostic.",
       rgpdHeading: 'Traitement de vos données',
       rgpdMentions: [
-        { k: 'Responsable', v: 'Sèvalys — Anatholy Bricon, Tours (37), France — contact@sevalys.com' },
+        { k: 'Responsable', v: 'Sèvalys — Anatholy Bricon, 6 rue d’Entraigues, 37000 Tours, France — contact@sevalys.com' },
         { k: 'Finalité', v: 'Qualification de votre demande et prise de contact par notre équipe' },
         { k: 'Base légale', v: 'Votre consentement, donné en cochant la case ci-dessus' },
         { k: 'Conservation', v: '12 mois si vous ne devenez pas client, puis suppression automatique' },
@@ -2416,7 +2416,7 @@ const en: Translations = {
       consentLabel: "I agree that Sèvalys may use my answers to contact me again about this diagnostic.",
       rgpdHeading: "How we handle your data",
       rgpdMentions: [
-        { k: "Controller", v: "Sèvalys — Anatholy Bricon, Tours (37), France — contact@sevalys.com" },
+        { k: "Controller", v: "Sèvalys — Anatholy Bricon, 6 rue d’Entraigues, 37000 Tours, France — contact@sevalys.com" },
         { k: "Purpose", v: "Qualifying your request and follow-up contact from our team" },
         { k: "Legal basis", v: "Your consent, given by ticking the box above" },
         { k: "Retention", v: "12 months if you don't become a client, then automatic deletion" },
@@ -3540,7 +3540,7 @@ const th: Translations = {
       consentLabel: "ฉันยินยอมให้ Sèvalys ใช้คำตอบของฉันเพื่อติดต่อฉันกลับเกี่ยวกับแบบวิเคราะห์นี้",
       rgpdHeading: "การจัดการข้อมูลของคุณ",
       rgpdMentions: [
-        { k: "ผู้รับผิดชอบ", v: "Sèvalys — Anatholy Bricon, Tours (37), ฝรั่งเศส — contact@sevalys.com" },
+        { k: "ผู้รับผิดชอบ", v: "Sèvalys — Anatholy Bricon, 6 rue d’Entraigues, 37000 Tours, ฝรั่งเศส — contact@sevalys.com" },
         { k: "วัตถุประสงค์", v: "การพิจารณาความต้องการของคุณและการติดต่อกลับโดยทีมของเรา" },
         { k: "ฐานทางกฎหมาย", v: "ความยินยอมของคุณ ที่ให้ไว้โดยการติ๊กช่องด้านบน" },
         { k: "การเก็บรักษา", v: "12 เดือน หากคุณไม่ได้เป็นลูกค้า จากนั้นจะถูกลบโดยอัตโนมัติ" },
