@@ -1103,21 +1103,44 @@ footer { padding: 48px 0 32px; border-top: 1px solid var(--line); }
 .mband-cta:hover, .mband-cta:focus-visible { transform: translateX(4px); }
 .mband-cta:focus-visible { outline: 2px solid #0A0B0C; outline-offset: 3px; }
 
-.offers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.offer { display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
-.offer h3 { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
-.offer p { margin: 0; color: var(--ink-dim); font-size: 15px; line-height: 1.6; }
-.offer-link, .offer-guide { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
-.offer-link { margin-top: auto; color: var(--acid); font-weight: 500; }
-.offer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.offer-guide { margin-top: -10px; color: var(--ink-dim); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+/* Accueil, « Nos offres » : un tableau des tarifs. Le site vitrine porte l'aplat acid et une
+   vraie réalisation, le référencement lui répond, les trois autres offres se lisent en lignes. */
+.offers-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: end; margin-bottom: 56px; }
+.offers-title { margin: 0; font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(40px, 6vw, 72px); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+.offers-title span { display: block; margin-top: 16px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; color: var(--ink-dim); }
+.offers-board { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); }
+.offers-board h3 { margin: 0; font-family: var(--font-display), serif; font-weight: 500; }
+.offer-name { display: block; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.offer-price { display: block; margin-top: 20px; }
+.offer-from { display: block; font-family: var(--font-body), sans-serif; font-size: 15px; }
+.offer-per { margin-left: 8px; font-size: clamp(22px, 2.4vw, 32px); color: var(--ink-dim); }
+.offer-amount { display: inline-block; font-size: clamp(56px, 7.5vw, 104px); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.offer-lead { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--acid); color: var(--bg); }
+.offer-lead-text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(24px, 3.5vw, 48px); }
+.offer-lead p { margin: 0; max-width: 40ch; font-size: 17px; line-height: 1.55; }
+.offer-button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 100px; background: var(--bg); color: var(--ink); font-weight: 600; text-decoration: none; }
+.offer-button:hover { background: var(--bg-3); }
+.offer-lead .offer-guide { color: var(--bg); margin-top: -8px; }
+.offer-lead a:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+.offer-lead .shot { margin: auto 0 0 clamp(24px, 3.5vw, 48px); border-radius: 12px 0 0 0; max-height: 280px; overflow: hidden; }
+.offer-second { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding: clamp(24px, 3.5vw, 48px) 0; }
+.offer-second .offer-amount { color: var(--acid); }
+.offer-second p { margin: 0; max-width: 42ch; color: var(--ink-dim); font-size: 16px; line-height: 1.65; }
+.offer-link, .offer-guide { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.offer-link { color: var(--acid); font-weight: 600; text-decoration: underline; }
+.offer-link:hover { text-decoration-thickness: 2px; }
+.offer-guide { margin-top: -12px; color: var(--ink-dim); font-size: 15px; text-decoration: underline; }
 .offer-guide:hover { color: var(--ink); }
-.offers-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 40px 0 0; color: var(--ink-dim); }
+.offer-rows { list-style: none; margin: 72px 0 0; padding: 0; }
+.offer-rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); gap: 32px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line-strong); }
+.offer-rows h3 { margin: 0; font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.offer-rows p { margin: 0; color: var(--ink-dim); font-size: 16px; line-height: 1.6; }
+.offer-rows .offer-link { justify-self: end; }
+.offers-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0; padding-top: 28px; border-top: 1px solid var(--line-strong); color: var(--ink-dim); }
 .offers-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: 3px; }
 .offers-more a:hover { color: var(--acid); }
-.offers-more-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
-.offers-all { margin-left: auto; font-weight: 500; }
-.offers-vat { margin: 16px 0 0; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-faint); }
+.offers-all { margin-left: auto; font-weight: 600; }
+.offers-vat { margin: 16px 0 0; font-size: 13px; color: var(--ink-faint); }
 
 .zone-towns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 32px; border-top: 1px solid var(--line); }
 .zone-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
@@ -1137,18 +1160,21 @@ footer { padding: 48px 0 32px; border-top: 1px solid var(--line); }
 .contact-updated { margin: 24px 0 0; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
 
 @media (max-width: 1100px) {
-  .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .why-list { gap: 28px; }
 }
 @media (max-width: 900px) {
   .faq-list { grid-template-columns: minmax(0, 1fr); }
   .why-list { grid-template-columns: minmax(0, 1fr); }
+  .offers-head, .offers-board { grid-template-columns: minmax(0, 1fr); }
+  .offers-head { gap: 20px; margin-bottom: 36px; }
+  .offer-second { padding-block: 8px; }
+  .offer-rows { margin-top: 40px; }
+  .offer-rows li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
+  .offer-rows .offer-link { justify-self: start; }
   .offers-all { margin-left: 0; }
   .mband-cta { margin-top: 40px; }
 }
 @media (max-width: 640px) {
-  .offers { grid-template-columns: minmax(0, 1fr); }
-  .offer { padding: 24px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mband-cta { transition: none; }
