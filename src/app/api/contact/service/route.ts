@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { eventIdFor } from '@/lib/ads/events';
 import { serviceLeadSchema } from '@/lib/contact-schema';
+import { isBotRequest } from '@/lib/botid';
 import { ingestLead } from '@/lib/leads/ingest';
 import { getClientIp, hashIp } from '@/lib/leads/ipHash';
 import { readAttribution } from '@/lib/leads/requestAttribution';
@@ -30,6 +31,10 @@ export async function POST(request: Request) {
   // Rejet silencieux (honeypot / trop rapide) avant throttle, validation et écriture.
   if (isSpamSubmission(raw)) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (await isBotRequest()) {
+    return NextResponse.json({ error: 'access_denied' }, { status: 403 });
   }
 
   const ip = getClientIp(request.headers);

@@ -19,6 +19,29 @@ export function trackServiceLead(page: string, eventId?: string): void {
   } catch {
     // best effort
   }
+  sendFormConversion(eventId);
+}
+
+/** Formulaire de l'accueil et simulateur : même conversion Ads que les pages de service. */
+export function trackContactLead(eventId?: string): void {
+  try {
+    captureEvent('contact_lead_submitted', { page: 'accueil' });
+  } catch {
+    // best effort
+  }
+  sendFormConversion(eventId);
+}
+
+export function trackSimulatorLead(eventId?: string): void {
+  try {
+    captureEvent('simulator_lead_submitted', { page: 'simulateur' });
+  } catch {
+    // best effort
+  }
+  sendFormConversion(eventId);
+}
+
+function sendFormConversion(eventId?: string): void {
   try {
     if (!eventId || !consentAccepted()) return;
     sendAdsConversion(

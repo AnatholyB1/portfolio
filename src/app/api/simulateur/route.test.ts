@@ -23,6 +23,11 @@ vi.mock('resend', () => ({
   },
 }));
 
+const isBotMock = vi.fn();
+vi.mock('@/lib/botid', () => ({
+  isBotRequest: () => isBotMock(),
+}));
+
 const { POST } = await import('./route');
 
 function validPayload(overrides: Record<string, unknown> = {}) {
@@ -58,6 +63,7 @@ function lastIngestInput(): Record<string, unknown> {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  isBotMock.mockResolvedValue(false);
   ingestMock.mockResolvedValue({ ok: true, leadId: 'lead-1', isReturn: false });
   sendMock.mockResolvedValue({ data: { id: 'test' }, error: null });
 });
@@ -78,12 +84,15 @@ describe('POST /api/simulateur - spam guard', () => {
     expect(sendMock).not.toHaveBeenCalled();
   });
 
-  it('spam response is byte-identical to the valid-submission response (spam)', async () => {
+  it('spam response differs from a valid one only by the ads eventId (spam)', async () => {
     const spam = await POST(postRequest(validPayload({ website: 'http://spam.tld' })));
     const spamText = await spam.text();
     const valid = await POST(postRequest(validPayload()));
     const validText = await valid.text();
-    expect(spamText).toBe(validText);
+    const { eventId, ...rest } = JSON.parse(validText);
+    expect(eventId).toEqual(expect.any(String));
+    expect(spam.status).toBe(valid.status);
+    expect(JSON.parse(spamText)).toEqual(rest);
   });
 });
 
@@ -190,5 +199,22 @@ describe('POST /api/simulateur - validation', () => {
     expect(response.status).toBe(400);
     expect(ingestMock).not.toHaveBeenCalled();
     expect(sendMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('BotID', () => {
+  it('robot : 403, aucun lead ni e-mail', async () => {
+    isBotMock.mockResolvedValue(true);
+    const res = await POST(postRequest(validPayload()));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: 'access_denied' });
+    expect(ingestMock).not.toHaveBeenCalled();
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it('honeypot rempli : réponse silencieuse inchangée, BotID non appelé', async () => {
+    const res = await POST(postRequest(validPayload({ website: 'x' })));
+    expect(res.status).toBe(200);
+    expect(isBotMock).not.toHaveBeenCalled();
   });
 });

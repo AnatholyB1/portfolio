@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { eventIdFor } from '@/lib/ads/events';
+import { isBotRequest } from '@/lib/botid';
 import { ingestLead } from '@/lib/leads/ingest';
 import { getClientIp, hashIp } from '@/lib/leads/ipHash';
 import { readAttribution } from '@/lib/leads/requestAttribution';
@@ -22,11 +24,14 @@ export async function POST(request: Request) {
 
   // Silent reject: honeypot filled, or submitted too fast to be human. This
   // check MUST run before validation and before any RPC/Resend call
-  // (CRM-03) — the response is byte-identical to a real success (no distinct
-  // status, no distinct error code) so a scripted bot gets no signal that it
-  // was detected.
+  // (CRM-03) — same status and no error code as a real success; only the
+  // Google Ads eventId is absent (nothing to count).
   if (isSpamSubmission(raw)) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (await isBotRequest()) {
+    return NextResponse.json({ error: 'access_denied' }, { status: 403 });
   }
 
   const parsed = prospectSchema.safeParse(raw);
@@ -83,5 +88,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'notification_failed' }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, eventId: eventIdFor(ingest.leadId, 'lead_submitted') });
 }

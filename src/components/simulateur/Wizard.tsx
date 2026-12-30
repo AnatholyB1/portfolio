@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { trackSimulatorLead } from '@/lib/ads/track';
 import {
   buildStepSequence,
   progressRatio,
@@ -102,6 +103,8 @@ export default function Wizard() {
         setStatus('idle');
         const resultIndex = steps.findIndex((st) => st.kind === 'result');
         setStepIndex(resultIndex);
+        // Aucune donnée personnelle ni réponse au diagnostic : la page seulement.
+        trackSimulatorLead(body?.eventId);
       } else {
         // body.error (one of the developer/log-only strings) is never
         // read, logged or rendered to the visitor.

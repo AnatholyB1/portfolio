@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, FormEvent } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { trackContactLead } from '@/lib/ads/track';
 
 export default function ContactSection() {
   const { t } = useLanguage();
@@ -38,6 +39,11 @@ export default function ContactSection() {
         }),
       });
       setStatus(response.ok ? 'sent' : 'error');
+      // Aucune donnée personnelle : la page seulement, et l'id d'évènement du journal pour Ads.
+      if (response.ok) {
+        const body = await response.json().catch(() => null);
+        trackContactLead(body?.eventId);
+      }
     } catch {
       setStatus('error');
     }
@@ -126,10 +132,10 @@ export default function ContactSection() {
               />
             </div>
             <div className="form-foot">
-              <span className={`ok ${status === 'sent' ? 'success' : ''}`}>
-                {status === 'sent' ? f.success : f.note}
+              <span className={`ok ${status === 'sent' ? 'success' : ''}`} role="status" aria-live="polite">
+                {status === 'sent' ? f.success : status === 'error' ? f.error : f.note}
               </span>
-              <button type="submit" className="submit" disabled={status !== 'idle'}>
+              <button type="submit" className="submit" disabled={status === 'sending' || status === 'sent'}>
                 {status === 'sending' ? f.submitting : status === 'sent' ? '✓' : f.submit}
               </button>
             </div>

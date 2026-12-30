@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { eventIdFor } from '@/lib/ads/events';
 import { contactSchema } from '@/lib/contact-schema';
+import { isBotRequest } from '@/lib/botid';
 import { ingestLead } from '@/lib/leads/ingest';
 import { getClientIp, hashIp } from '@/lib/leads/ipHash';
 import { readAttribution } from '@/lib/leads/requestAttribution';
@@ -25,6 +27,10 @@ export async function POST(request: Request) {
   // Silent reject (honeypot / too fast) before throttle, validation and any write.
   if (isSpamSubmission(raw)) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (await isBotRequest()) {
+    return NextResponse.json({ error: 'access_denied' }, { status: 403 });
   }
 
   const ip = getClientIp(request.headers);
@@ -95,5 +101,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'send_failed' }, { status: 502 });
   }
 
+  if (ingest.ok) {
+    return NextResponse.json({ ok: true, eventId: eventIdFor(ingest.leadId, 'lead_submitted') });
+  }
   return NextResponse.json({ ok: true });
 }

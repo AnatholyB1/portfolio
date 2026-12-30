@@ -346,6 +346,7 @@ export interface Translations {
         submitting: string;
         success: string;
         note: string;
+        error: string;
       };
     };
     footer: {
@@ -1485,6 +1486,7 @@ const fr: Translations = {
         submitting: 'Envoi…',
         success: 'Reçu — réponse sous 24h.',
         note: "On ne stocke rien d'autre que ce mail.",
+        error: "L'envoi a échoué. Appelez le 06 07 18 41 33 ou écrivez à contact@sevalys.com.",
       },
     },
     footer: {
@@ -2617,6 +2619,7 @@ const en: Translations = {
         submitting: 'Sending\u2026',
         success: 'Received — reply within 24h.',
         note: 'We store nothing but this email.',
+        error: 'Sending failed. Call +33 6 07 18 41 33 or write to contact@sevalys.com.',
       },
     },
     footer: {
@@ -3749,6 +3752,7 @@ const th: Translations = {
         submitting: 'กำลังส่ง…',
         success: 'รับเรียบร้อย — ตอบใน 24ชม',
         note: 'เราไม่เก็บอะไรนอกจากอีเมลนี้',
+        error: 'ส่งไม่สำเร็จ โทร 06 07 18 41 33 หรือเขียนถึง contact@sevalys.com',
       },
     },
     footer: {

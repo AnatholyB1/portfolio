@@ -40,6 +40,11 @@ vi.mock('resend', () => ({
   },
 }));
 
+const isBotMock = vi.fn();
+vi.mock('@/lib/botid', () => ({
+  isBotRequest: () => isBotMock(),
+}));
+
 const { POST } = await import('./route');
 const { eventIdFor } = await import('@/lib/ads/events');
 
@@ -66,6 +71,7 @@ function postRequest(body: unknown, headers: Record<string, string> = {}) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  isBotMock.mockResolvedValue(false);
   hitThrottleMock.mockResolvedValue(true);
   ingestMock.mockResolvedValue({ ok: true, leadId: 'lead-1', isReturn: false });
   readAttributionMock.mockReturnValue(ATTRIBUTION);
@@ -159,5 +165,23 @@ describe('POST /api/contact/service', () => {
     const agency = sendMock.mock.calls.map((c) => c[0]).find((p) => p.to === 'contact@sevalys.com')!;
     expect(agency.subject).toBe('Lead revenu (page site-vitrine)');
     expect(agency.html).toContain('non renseigné');
+  });
+});
+
+describe('BotID', () => {
+  it('robot : 403, aucun lead ni e-mail', async () => {
+    isBotMock.mockResolvedValue(true);
+    const res = await POST(postRequest(validPayload()));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: 'access_denied' });
+    expect(ingestMock).not.toHaveBeenCalled();
+    expect(sendMock).not.toHaveBeenCalled();
+    expect(hitThrottleMock).not.toHaveBeenCalled();
+  });
+
+  it('honeypot rempli : réponse silencieuse inchangée, BotID non appelé', async () => {
+    const res = await POST(postRequest(validPayload({ website: 'x' })));
+    expect(res.status).toBe(200);
+    expect(isBotMock).not.toHaveBeenCalled();
   });
 });

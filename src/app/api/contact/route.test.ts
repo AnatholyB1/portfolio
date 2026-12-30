@@ -31,6 +31,11 @@ vi.mock('resend', () => ({
   },
 }));
 
+const isBotMock = vi.fn();
+vi.mock('@/lib/botid', () => ({
+  isBotRequest: () => isBotMock(),
+}));
+
 const { POST } = await import('./route');
 const { hashKey } = await import('@/lib/throttle');
 
@@ -56,6 +61,7 @@ function postRequest(body: unknown, headers: Record<string, string> = {}) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  isBotMock.mockResolvedValue(false);
   hitThrottleMock.mockResolvedValue(true);
   ingestMock.mockResolvedValue({ ok: true, leadId: 'lead-1', isReturn: false });
   sendMock.mockResolvedValue({ data: { id: 'x' }, error: null });
@@ -123,7 +129,7 @@ describe('POST /api/contact - pipeline', () => {
   it('valid submission ingests then sends both e-mails', async () => {
     const res = await POST(postRequest(validPayload()));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true });
+    expect(await res.json()).toEqual({ ok: true, eventId: expect.any(String) });
 
     expect(ingestMock).toHaveBeenCalledTimes(1);
     expect(ingestMock.mock.calls[0][0]).toMatchObject({
@@ -187,5 +193,23 @@ describe('client sources carry no attribution (D-06)', () => {
       expect(src).not.toContain('utm_');
       expect(src).not.toContain('gclid');
     }
+  });
+});
+
+describe('BotID', () => {
+  it('robot : 403, aucun lead ni e-mail', async () => {
+    isBotMock.mockResolvedValue(true);
+    const res = await POST(postRequest(validPayload()));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: 'access_denied' });
+    expect(ingestMock).not.toHaveBeenCalled();
+    expect(sendMock).not.toHaveBeenCalled();
+    expect(hitThrottleMock).not.toHaveBeenCalled();
+  });
+
+  it('honeypot rempli : réponse silencieuse inchangée, BotID non appelé', async () => {
+    const res = await POST(postRequest(validPayload({ website: 'x' })));
+    expect(res.status).toBe(200);
+    expect(isBotMock).not.toHaveBeenCalled();
   });
 });
